@@ -3,7 +3,7 @@ import { Mail, MessageCircle, Clock, MapPin, ChevronDown, ShieldCheck } from "lu
 import { Logo } from "./Logo";
 import { PaymentStrip } from "./PaymentMethods";
 import { formatWa, site, waLink } from "@/lib/site";
-import { services } from "@/lib/services";
+import { getServices } from "@/lib/catalog";
 
 const HELP = [
   { href: "/tentang-kami", label: "Tentang Kami" },
@@ -29,7 +29,7 @@ export function Footer() {
           {site.nib && <p className="mt-1 text-sm">NIB: {site.nib}</p>}
         </div>
 
-        <FooterGroup top title="Layanan" links={services.map((x) => ({ href: `/layanan/${x.slug}`, label: x.name }))} />
+        <FooterGroup top title="Layanan" links={getServices().map((x) => ({ href: `/layanan/${x.slug}`, label: x.name }))} />
 
         <div>
           <FooterGroup title="Bantuan" links={HELP} />

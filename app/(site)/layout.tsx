@@ -5,6 +5,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { waLink } from "@/lib/site";
+import { PromoLayer } from "@/components/PromoLayer";
+import { getLivePromos } from "@/lib/promos";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -15,6 +17,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="konten" className="flex-1">{children}</main>
       <Footer />
+      <PromoLayer promos={getLivePromos()} />
       <WhatsAppFloat href={waLink("Halo ZDE, saya ingin bertanya tentang layanan Anda.")} />
     </>
   );

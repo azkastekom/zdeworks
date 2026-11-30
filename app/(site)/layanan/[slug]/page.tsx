@@ -7,7 +7,7 @@ import { ServiceIcon } from "@/components/ServiceIcon";
 import { ServiceCard } from "@/components/ServiceCard";
 import { VcfPlayground } from "@/components/VcfPlayground";
 import { Reveal } from "@/components/Reveal";
-import { getService, services } from "@/lib/services";
+import { getService, getServices } from "@/lib/catalog";
 import { rupiah } from "@/lib/format";
 import { policy, waLink } from "@/lib/site";
 import { MobileActionBar } from "@/components/MobileActionBar";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServiceDetail({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
-  const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+  const others = getServices().filter((x) => x.slug !== s.slug).slice(0, 3);
 
   return (
     <>

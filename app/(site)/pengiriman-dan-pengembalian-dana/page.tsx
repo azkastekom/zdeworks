@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/LegalLayout";
 import { site, policy, formatWa } from "@/lib/site";
-import { services } from "@/lib/services";
+import { getServices } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Pengiriman & Pengembalian Dana" };
 
@@ -16,7 +16,7 @@ export default function ShippingRefundPage() {
       <h2 id="pengiriman">1. Pengiriman layanan digital</h2>
       <p>Seluruh layanan ZDE berbentuk digital; tidak ada pengiriman barang fisik. Setelah pembayaran terverifikasi, hasil layanan dikirim ke email dan/atau WhatsApp yang Anda daftarkan, beserta tautan unduh yang berlaku {policy.downloadValidDays} hari. Status pesanan dapat dipantau di halaman Cek Pesanan.</p>
       <h2 id="estimasi">2. Estimasi waktu per layanan</h2>
-      <ul>{services.map((s) => <li key={s.slug}><strong>{s.name}</strong>: {s.estimate}</li>)}</ul>
+      <ul>{getServices().map((s) => <li key={s.slug}><strong>{s.name}</strong>: {s.estimate}</li>)}</ul>
       <p>Estimasi dihitung sejak pembayaran terverifikasi dan file/informasi yang dibutuhkan lengkap diterima.</p>
       <h2 id="refund">3. Kebijakan refund</h2>
       <ul>

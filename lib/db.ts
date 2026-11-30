@@ -46,6 +46,40 @@ CREATE TABLE IF NOT EXISTS payment_logs (
 );
 CREATE INDEX IF NOT EXISTS idx_payment_logs_order ON payment_logs(order_id);
 
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
+CREATE TABLE IF NOT EXISTS promos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind TEXT NOT NULL CHECK (kind IN ('floating','popup')),
+  title TEXT NOT NULL,
+  subtitle TEXT,
+  image_path TEXT,
+  link_url TEXT,
+  cta_label TEXT,
+  is_active INTEGER NOT NULL DEFAULT 1,
+  starts_at TEXT,
+  ends_at TEXT,
+  frequency TEXT NOT NULL DEFAULT 'session' CHECK (frequency IN ('always','session','daily','once')),
+  pages TEXT NOT NULL DEFAULT 'all' CHECK (pages IN ('all','home')),
+  priority INTEGER NOT NULL DEFAULT 0,
+  views INTEGER NOT NULL DEFAULT 0,
+  clicks INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_promos_active ON promos(is_active, kind);
+
+CREATE TABLE IF NOT EXISTS service_overrides (
+  slug TEXT PRIMARY KEY,
+  is_active INTEGER NOT NULL DEFAULT 1,
+  packages_json TEXT,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
 CREATE TABLE IF NOT EXISTS contact_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -67,6 +101,7 @@ export function db() {
   instance.pragma("journal_mode = WAL");
   instance.pragma("foreign_keys = ON");
   instance.exec(SCHEMA);
+  migrate(instance);
   return instance;
 }
 
@@ -74,4 +109,10 @@ export function db() {
 export function resetDbForTests() {
   instance?.close();
   instance = null;
+}
+
+/** Migrasi kolom untuk database lama (idempoten). */
+function migrate(d: Database.Database) {
+  const cols = (t: string) => (d.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[]).map((c) => c.name);
+  if (!cols("contact_messages").includes("is_read")) d.exec("ALTER TABLE contact_messages ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0");
 }

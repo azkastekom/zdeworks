@@ -10,7 +10,8 @@ import { CtaBanner } from "@/components/CtaBanner";
 import { CountUp } from "@/components/CountUp";
 import { VcfPlayground } from "@/components/VcfPlayground";
 import { LegalCard } from "@/components/LegalCard";
-import { services, startingPrice } from "@/lib/services";
+import { startingPrice } from "@/lib/services";
+import { getServices } from "@/lib/catalog";
 import { homeFaqs } from "@/lib/faq";
 import { activeChannelGroups } from "@/lib/payment-channels";
 import { rupiah } from "@/lib/format";
@@ -40,6 +41,7 @@ function SectionHead({ eyebrow, title, sub, light = false }: { eyebrow: string; 
 
 export default function HomePage() {
   const channelCount = activeChannelGroups().reduce((n, g) => n + g.channels.length, 0);
+  const services = getServices();
   const minPrice = Math.min(...services.map(startingPrice).filter((p): p is number => p !== null));
   const stats = [
     { value: services.length, unit: "", label: "Lini layanan digital" },

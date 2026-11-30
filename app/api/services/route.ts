@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
-import { services } from "@/lib/services";
+
+export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
+import { getServices } from "@/lib/catalog";
 
 export const GET = () =>
   NextResponse.json({
-    data: services.map(({ slug, name, type, estimate, packages, contactOnly }) => ({ slug, name, type, estimate, packages, contactOnly: !!contactOnly })),
+    data: getServices().map(({ slug, name, type, estimate, packages, contactOnly }) => ({ slug, name, type, estimate, packages, contactOnly: !!contactOnly })),
   });

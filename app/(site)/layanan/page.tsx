@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { ServiceExplorer } from "@/components/ServiceExplorer";
 import { CtaBanner } from "@/components/CtaBanner";
-import { services } from "@/lib/services";
+import { getServices } from "@/lib/catalog";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { rupiah } from "@/lib/format";
@@ -10,6 +10,7 @@ import { rupiah } from "@/lib/format";
 export const metadata: Metadata = { title: "Lini Bisnis & Harga Layanan", description: "Daftar lengkap layanan digital ZDE beserta paket dan harga pasti dalam Rupiah." };
 
 export default function LayananPage() {
+  const services = getServices();
   const priced = services.filter((s) => !s.contactOnly);
   return (
     <>

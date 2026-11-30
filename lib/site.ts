@@ -1,4 +1,13 @@
+import { getSetting } from "./settings";
+
 const env = (key: string, fallback = "") => process.env[key]?.trim() || fallback;
+
+/** Urutan prioritas: Pengaturan di /admin → environment variable → nilai bawaan. */
+const PLACEHOLDERS = new Set(["6280000000000"]);
+const conf = (settingKey: Parameters<typeof getSetting>[0], envKey: string, fallback = "") => {
+  const e = env(envKey);
+  return getSetting(settingKey) || (e && !PLACEHOLDERS.has(e) ? e : fallback);
+};
 
 export const site = {
   brand: "ZDE",
@@ -6,12 +15,12 @@ export const site = {
   tagline: "Connect · Innovate · Grow",
   description:
     "Penyedia layanan digital & otomasi data di Semarang: konversi TXT ke VCF, pengolahan dokumen, integrasi data, dan konsultasi teknis. Harga jelas, pembayaran aman via DOKU.",
-  get legalName() { return env("COMPANY_LEGAL_NAME", "Zan Digital Ekonomi"); },
-  get address() { return env("COMPANY_ADDRESS", "Semarang, Jawa Tengah"); },
-  get nib() { return env("COMPANY_NIB"); },
-  get email() { return env("COMPANY_EMAIL", "cs@zde.co.id"); },
-  get whatsapp() { return env("COMPANY_WHATSAPP", "6280000000000"); },
-  get hours() { return env("COMPANY_HOURS", "Senin - Sabtu, 08.00 - 17.00 WIB"); },
+  get legalName() { return conf("legalName", "COMPANY_LEGAL_NAME", "Zan Digital Ekonomi"); },
+  get address() { return conf("address", "COMPANY_ADDRESS", "Semarang, Jawa Tengah"); },
+  get nib() { return conf("nib", "COMPANY_NIB"); },
+  get email() { return conf("email", "COMPANY_EMAIL", "cs@zde.co.id"); },
+  get whatsapp() { return conf("whatsapp", "COMPANY_WHATSAPP", "6285640877469"); },
+  get hours() { return conf("hours", "COMPANY_HOURS", "Senin - Sabtu, 08.00 - 17.00 WIB"); },
   get baseUrl() { return env("APP_BASE_URL", "http://localhost:3000"); },
 };
 
@@ -21,23 +30,7 @@ export const waLink = (text?: string) =>
 export const formatWa = (num: string) =>
   num.startsWith("62") ? `+62 ${num.slice(2, 5)}-${num.slice(5, 9)}-${num.slice(9)}` : num;
 
-export const navLinks = [
-  { href: "/#layanan", label: "Layanan" },
-  { href: "/#tentang", label: "Tentang" },
-  { href: "/#cara-pesan", label: "Cara Pesan" },
-  { href: "/#pembayaran", label: "Pembayaran" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/cek-pesanan", label: "Cek Pesanan" },
-];
-
-export const legalLinks = [
-  { href: "/tentang-kami", label: "Tentang Kami" },
-  { href: "/syarat-ketentuan", label: "Syarat & Ketentuan" },
-  { href: "/kebijakan-privasi", label: "Kebijakan Privasi" },
-  { href: "/pengiriman-dan-pengembalian-dana", label: "Pengiriman & Pengembalian Dana" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/hubungi-kami", label: "Hubungi Kami" },
-];
+export { navLinks, legalLinks } from "./nav";
 
 /** Kebijakan angka — ubah di satu tempat, dipakai di seluruh halaman legal. */
 export const policy = {

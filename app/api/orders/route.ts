@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { getPackage, getService } from "@/lib/services";
+import { getPackage, getService } from "@/lib/catalog";
 import { createOrder, logPayment, setPaymentUrl } from "@/lib/orders";
 import { createPayment, buildPaymentBody, dokuConfigured, simulationEnabled, DokuError } from "@/lib/doku";
 import { clientIp, rateLimit } from "@/lib/security";
