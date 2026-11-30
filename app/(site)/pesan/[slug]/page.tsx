@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { OrderForm } from "@/components/OrderForm";
+import { DokuBadge, PaymentStrip } from "@/components/PaymentMethods";
 import { getService } from "@/lib/services";
 
 export const metadata: Metadata = { title: "Form Pemesanan", robots: { index: false } };
@@ -16,8 +17,16 @@ export default async function OrderPage({ params, searchParams }: Props) {
   return (
     <>
       <PageHero title="Form Pemesanan" subtitle={s.name} crumbs={[{ href: "/layanan", label: "Lini Bisnis" }, { href: `/layanan/${s.slug}`, label: s.name }, { label: "Pesan" }]} />
-      <section className="bg-brand-50/50 py-12">
-        <div className="container-x"><OrderForm service={s} initialPackage={paket} /></div>
+      <section className="bg-brand-50/50 py-5 sm:py-12">
+        <div className="container-x">
+          <OrderForm service={s} initialPackage={paket} />
+          <div className="card mt-5 p-4 sm:mt-8 sm:p-6 lg:mr-[412px]">
+            <h2 className="mb-1 text-sm font-semibold">Metode pembayaran yang tersedia</h2>
+            <p className="mb-4 text-xs text-slate-500">Pilih metode di halaman pembayaran DOKU setelah menekan Bayar.</p>
+            <PaymentStrip />
+            <div className="mt-4"><DokuBadge /></div>
+          </div>
+        </div>
       </section>
     </>
   );

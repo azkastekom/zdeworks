@@ -19,20 +19,20 @@ export function FaqAccordion({ items, defaultOpen = 0 }: { items: { q: string; a
                 aria-expanded={isOpen}
                 aria-controls={`${base}-p${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-navy-900"
+                className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-navy-900 sm:px-6 sm:py-5"
               >
                 {f.q}
-                <Plus className={`size-5 shrink-0 text-accent-500 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} aria-hidden />
+                <span className={`grid size-8 shrink-0 place-items-center rounded-full transition duration-[320ms] ${isOpen ? "rotate-45 bg-accent-500 text-white" : "bg-brand-50 text-brand-600"}`}><Plus className="size-4" aria-hidden /></span>
               </button>
             </h3>
             <div
               id={`${base}-p${i}`}
               role="region"
               aria-labelledby={`${base}-h${i}`}
-              className={`grid transition-[grid-template-rows] duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+              className={`grid transition-[grid-template-rows] duration-[320ms] ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
             >
               <div className="overflow-hidden">
-                <p className="px-6 pb-5 text-sm leading-relaxed text-slate-600">{f.a}</p>
+                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 sm:px-6">{f.a}</p>
               </div>
             </div>
           </li>

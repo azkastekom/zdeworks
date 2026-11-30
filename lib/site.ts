@@ -22,10 +22,11 @@ export const formatWa = (num: string) =>
   num.startsWith("62") ? `+62 ${num.slice(2, 5)}-${num.slice(5, 9)}-${num.slice(9)}` : num;
 
 export const navLinks = [
-  { href: "/", label: "Beranda" },
-  { href: "/layanan", label: "Lini Bisnis" },
-  { href: "/tentang-kami", label: "Tentang Kami" },
-  { href: "/hubungi-kami", label: "Hubungi Kami" },
+  { href: "/#layanan", label: "Layanan" },
+  { href: "/#tentang", label: "Tentang" },
+  { href: "/#cara-pesan", label: "Cara Pesan" },
+  { href: "/#pembayaran", label: "Pembayaran" },
+  { href: "/#faq", label: "FAQ" },
   { href: "/cek-pesanan", label: "Cek Pesanan" },
 ];
 

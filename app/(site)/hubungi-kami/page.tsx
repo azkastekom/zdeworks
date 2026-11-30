@@ -16,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero title="Hubungi Kami" subtitle={`Ada pertanyaan, kendala pesanan, atau kebutuhan khusus? Kami merespons maksimal ${policy.complaintResponseHours} jam pada jam operasional.`} crumbs={[{ label: "Hubungi Kami" }]} />
-      <section className="py-16">
+      <section className="py-10 sm:py-16">
         <div className="container-x grid gap-8 lg:grid-cols-[360px_1fr]">
           <ul className="space-y-4">
             {items.map((i) => {

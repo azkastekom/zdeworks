@@ -68,3 +68,7 @@ Tanpa Docker: `npm ci && npm run build`, lalu jalankan `node .next/standalone/se
 - Pengiriman hasil (email/WA otomatis) dan unggah file belum diotomasi; admin mengirim hasil manual lalu menandai `DELIVERED`. Pelanggan mengirim file input via email/WA dengan kode order.
 - Rate limiter in-memory (cukup untuk satu instance).
 - Endpoint & format DOKU mengikuti spesifikasi; cocokkan lagi dengan dokumentasi resmi DOKU saat memasukkan kredensial sandbox.
+
+## Logo metode pembayaran
+
+Logo di `public/payments/*.svg` diambil dari Wikimedia Commons (berkas logo resmi masing-masing penyedia), kecuali **ShopeePay** yang belum tersedia di sumber bebas sehingga sementara disusun dari ikon Shopee (simple-icons, CC0) + teks. Sebelum produksi, sebaiknya semua logo diganti dengan aset resmi dari brand kit DOKU / masing-masing penyedia. Logo hanya ditampilkan untuk channel yang aktif di `PAYMENT_CHANNELS`.

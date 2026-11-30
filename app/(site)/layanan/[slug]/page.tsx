@@ -10,6 +10,7 @@ import { Reveal } from "@/components/Reveal";
 import { getService, services } from "@/lib/services";
 import { rupiah } from "@/lib/format";
 import { policy, waLink } from "@/lib/site";
+import { MobileActionBar } from "@/components/MobileActionBar";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -26,8 +27,8 @@ export default async function ServiceDetail({ params }: Props) {
   return (
     <>
       <PageHero title={s.name} subtitle={s.short} crumbs={[{ href: "/layanan", label: "Lini Bisnis" }, { label: s.name }]} />
-      <section className="py-16">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_380px]">
+      <section className="py-8 sm:py-16">
+        <div className="container-x grid gap-8 lg:grid-cols-[1fr_380px] lg:gap-10">
           <div className="space-y-10">
             <Reveal>
               <div className="flex items-center gap-4">
@@ -49,12 +50,12 @@ export default async function ServiceDetail({ params }: Props) {
               </ul>
             </Reveal>
 
-            <Reveal className="grid gap-4 sm:grid-cols-2">
-              <div className="card p-5"><FileInput className="size-6 text-brand-600" aria-hidden /><h3 className="mt-3 font-semibold">Format input</h3><p className="mt-1 text-sm text-slate-600">{s.input}</p></div>
-              <div className="card p-5"><FileOutput className="size-6 text-brand-600" aria-hidden /><h3 className="mt-3 font-semibold">Format output</h3><p className="mt-1 text-sm text-slate-600">{s.output}</p></div>
-              <div className="card p-5"><AlertTriangle className="size-6 text-accent-500" aria-hidden /><h3 className="mt-3 font-semibold">Batasan</h3>
+            <Reveal className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
+              <div className="card p-4 sm:p-5"><FileInput className="size-6 text-brand-600" aria-hidden /><h3 className="mt-3 font-semibold">Format input</h3><p className="mt-1 text-sm text-slate-600">{s.input}</p></div>
+              <div className="card p-4 sm:p-5"><FileOutput className="size-6 text-brand-600" aria-hidden /><h3 className="mt-3 font-semibold">Format output</h3><p className="mt-1 text-sm text-slate-600">{s.output}</p></div>
+              <div className="card p-4 sm:p-5"><AlertTriangle className="size-6 text-accent-500" aria-hidden /><h3 className="mt-3 font-semibold">Batasan</h3>
                 <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-slate-600">{s.limits.map((l) => <li key={l}>{l}</li>)}</ul></div>
-              <div className="card p-5"><RotateCcw className="size-6 text-accent-500" aria-hidden /><h3 className="mt-3 font-semibold">Kebijakan refund singkat</h3>
+              <div className="card p-4 sm:p-5"><RotateCcw className="size-6 text-accent-500" aria-hidden /><h3 className="mt-3 font-semibold">Kebijakan refund singkat</h3>
                 <p className="mt-1 text-sm text-slate-600">Gagal karena sistem kami → proses ulang gratis atau refund penuh. Ajukan maks. {policy.refundRequestDays} hari setelah bayar. <Link className="font-medium text-brand-600" href="/pengiriman-dan-pengembalian-dana">Selengkapnya</Link></p></div>
             </Reveal>
 
@@ -103,7 +104,17 @@ export default async function ServiceDetail({ params }: Props) {
           </aside>
         </div>
       </section>
-      <section className="bg-brand-50 py-16">
+      <MobileActionBar
+        label={s.packages.length > 1 ? "Mulai dari" : "Harga"}
+        value={s.packages.length ? rupiah(Math.min(...s.packages.map((p) => p.price))) : "Sesuai kebutuhan"}
+      >
+        {s.packages.length ? (
+          <Link href={`/pesan/${s.slug}`} className="btn-primary shrink-0 px-5 py-3.5">Pesan Layanan <ArrowRight className="size-4" aria-hidden /></Link>
+        ) : (
+          <a href={waLink(`Halo ZDE, saya tertarik dengan ${s.name}.`)} target="_blank" rel="noopener noreferrer" className="btn-primary shrink-0 px-5 py-3.5"><MessageCircle className="size-4" aria-hidden /> Chat WhatsApp</a>
+        )}
+      </MobileActionBar>
+      <section className="bg-brand-50 py-10 sm:py-16">
         <div className="container-x">
           <h2 className="section-title mb-8">Layanan lainnya</h2>
           <ul className="grid gap-6 md:grid-cols-3">{others.map((o) => <li key={o.slug}><ServiceCard s={o} /></li>)}</ul>
