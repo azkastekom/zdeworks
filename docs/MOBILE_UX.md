@@ -26,22 +26,23 @@ Target: layar 360–430 px (Android & iPhone), dipakai dengan satu tangan. Break
 
 ## 3. Pola navigasi
 
+> Revisi 30 Nov 2026 — mengikuti desain landing page yang disetujui (MRKT-93): bottom tab bar diganti tombol WhatsApp melayang + CTA besar di hero.
+
 ```
 ┌──────────────────────────────┐
 │ [logo ZDE]              [☰] │  header 60 px (sticky)
 ├──────────────────────────────┤
-│                              │
-│           konten             │
-│                              │
-├──────────────────────────────┤
-│  🏠     ▦     (🛍)    📦    💬 │  bottom tab bar 68 px
-│Beranda Layanan Pesan Cek  Bantuan│  "Pesan" = tombol oranye menonjol
+│   globe logo (melayang)      │
+│   H1 · deskripsi             │
+│ [   Pesan Sekarang   →     ] │  CTA utama oranye, 52 px, lebar penuh
+│ [  Lihat Layanan & Harga   ] │
+│                         (WA) │  tombol WhatsApp melayang + tooltip sekali
 └──────────────────────────────┘
 ```
 
-- **Bottom tab bar** (HP & tablet): Beranda · Layanan · **Pesan** (tombol tengah oranye) · Cek Pesanan · Bantuan (WhatsApp). Menggantikan tombol WhatsApp melayang, sehingga tidak ada lagi konten yang tertutup.
-- **Menu ☰** dibuka sebagai layar penuh: item besar (56 px) dengan ikon, tombol "Pesan Sekarang", dan tautan informasi/legal dalam grid 2 kolom. Scroll halaman dikunci saat menu terbuka; tombol `Esc` menutup.
-- Di halaman **Detail Layanan, Form Pesan, dan Bayar**, tab bar diganti **action bar** khusus (lihat 4.3) agar fokus ke satu tujuan.
+- **Menu ☰** dibuka layar penuh: lompat ke bagian beranda (Layanan, Tentang, Cara Pesan, Pembayaran, FAQ) + Cek Pesanan, tombol "Pesan Sekarang", dan tautan informasi/legal. Menu tertutup otomatis saat tautan dipilih.
+- Di **Detail Layanan** dan **Form Pesan**, action bar bawah tetap dipakai; tombol WhatsApp naik di atasnya agar tidak menutupi tombol Bayar.
+- **Metode pembayaran**: logo resmi 17 channel; di HP dikelompokkan dalam 3 tab (E-Wallet & QRIS / VA Bank / Kartu & Ritel), di desktop 3 kolom.
 
 ## 4. Layout per halaman
 

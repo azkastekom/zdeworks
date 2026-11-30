@@ -4,13 +4,15 @@ import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, ArrowRight } from "lucide-react";
 import { ServiceCard } from "./ServiceCard";
+import { Reveal } from "./Reveal";
 import type { Service } from "@/lib/services";
 
 const TABS = [
-  { id: "semua", label: "Semua" },
-  { id: "konversi", label: "Konversi & Dokumen" },
-  { id: "otomasi", label: "Otomasi" },
-  { id: "konsultasi", label: "Konsultasi & Kustom" },
+  { id: "semua", label: "Semua", match: () => true },
+  { id: "konversi", label: "Konversi & Dokumen", match: (s: Service) => s.category === "konversi" && s.type !== "API" },
+  { id: "otomasi", label: "Otomasi", match: (s: Service) => s.category === "otomasi" },
+  { id: "api", label: "Web & API", match: (s: Service) => s.type === "API" || s.type === "Web & API" },
+  { id: "konsultasi", label: "Konsultasi & Kustom", match: (s: Service) => s.category === "konsultasi" },
 ] as const;
 
 /**
@@ -23,7 +25,7 @@ export function ServiceExplorer({ services, withSearch = false, mobileCarousel =
   const [active, setActive] = useState(0);
   const trackRef = useRef<HTMLUListElement>(null);
   const list = useMemo(
-    () => services.filter((s) => (tab === "semua" || s.category === tab) && (!q || `${s.name} ${s.short}`.toLowerCase().includes(q.toLowerCase()))),
+    () => services.filter((s) => TABS.find((t) => t.id === tab)!.match(s) && (!q || `${s.name} ${s.short}`.toLowerCase().includes(q.toLowerCase()))),
     [services, tab, q],
   );
 
@@ -73,9 +75,9 @@ export function ServiceExplorer({ services, withSearch = false, mobileCarousel =
       {list.length ? (
         <>
           <ul ref={trackRef} onScroll={mobileCarousel ? onScroll : undefined} className={listClass}>
-            {list.map((s) => (
-              <li key={s.slug} className={mobileCarousel ? "w-[84%] shrink-0 snap-start sm:w-auto" : undefined}>
-                <ServiceCard s={s} />
+            {list.map((s, i) => (
+              <li key={`${tab}-${s.slug}`} className={mobileCarousel ? "w-[84%] shrink-0 snap-start pt-3 sm:w-auto" : "pt-3"}>
+                <Reveal delay={i * 80} className="h-full"><ServiceCard s={s} /></Reveal>
               </li>
             ))}
           </ul>

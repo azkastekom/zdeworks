@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, ChevronRight, Home, LayoutGrid, Info, Phone, PackageSearch, HelpCircle } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronRight, LayoutGrid, Info, ListChecks, CreditCard, PackageSearch, HelpCircle } from "lucide-react";
 import { Logo } from "./Logo";
 import { navLinks, legalLinks } from "@/lib/site";
 
-const NAV_ICONS: Record<string, typeof Home> = { "/": Home, "/layanan": LayoutGrid, "/tentang-kami": Info, "/hubungi-kami": Phone, "/cek-pesanan": PackageSearch };
+const NAV_ICONS: Record<string, typeof LayoutGrid> = { "/#layanan": LayoutGrid, "/#tentang": Info, "/#cara-pesan": ListChecks, "/#pembayaran": CreditCard, "/#faq": HelpCircle, "/cek-pesanan": PackageSearch };
 
 export function Header() {
   const pathname = usePathname();
@@ -36,7 +36,7 @@ export function Header() {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [open]);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled && !open ? "bg-white/85 shadow-[0_6px_30px_-15px_rgb(11_46_107/0.35)] backdrop-blur-xl" : "bg-white"}`}>
@@ -49,17 +49,17 @@ export function Header() {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors hover:text-brand-600 ${isActive(l.href) ? "text-brand-600" : "text-navy-900"}`}
+                  className={`relative rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap xl:px-4 transition-colors hover:text-brand-600 ${isActive(l.href) ? "text-brand-600" : "text-navy-900"}`}
                 >
                   {l.label}
-                  <span className={`absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-accent-500 transition-transform ${isActive(l.href) ? "scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute inset-x-2.5 -bottom-0.5 xl:inset-x-4 h-0.5 origin-left rounded-full bg-accent-500 transition-transform ${isActive(l.href) ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <Link href="/layanan" className="btn-primary hidden sm:inline-flex">
+          <Link href="/layanan" className="btn-primary hidden whitespace-nowrap sm:inline-flex lg:px-5 xl:px-6">
             Pesan Sekarang <ArrowRight className="size-4" aria-hidden />
           </Link>
           <button
@@ -85,7 +85,7 @@ export function Header() {
               const Icon = NAV_ICONS[l.href] ?? HelpCircle;
               return (
                 <li key={l.href}>
-                  <Link href={l.href} className={`flex min-h-14 items-center gap-4 rounded-2xl px-4 font-semibold transition active:scale-[0.98] ${isActive(l.href) ? "bg-brand-50 text-brand-600" : "text-navy-900 active:bg-slate-50"}`}>
+                  <Link href={l.href} onClick={() => setOpen(false)} className={`flex min-h-14 items-center gap-4 rounded-2xl px-4 font-semibold transition active:scale-[0.98] ${isActive(l.href) ? "bg-brand-50 text-brand-600" : "text-navy-900 active:bg-slate-50"}`}>
                     <span className={`grid size-10 place-items-center rounded-xl ${isActive(l.href) ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-600"}`}><Icon className="size-5" aria-hidden /></span>
                     <span className="flex-1">{l.label}</span>
                     <ChevronRight className="size-5 text-slate-300" aria-hidden />
@@ -94,12 +94,12 @@ export function Header() {
               );
             })}
           </ul>
-          <Link href="/layanan" className="btn-primary w-full py-4 text-base">Pesan Sekarang <ArrowRight className="size-5" aria-hidden /></Link>
+          <Link href="/layanan" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base">Pesan Sekarang <ArrowRight className="size-5" aria-hidden /></Link>
           <div>
             <p className="mb-2 px-1 text-xs font-semibold tracking-wide text-slate-400 uppercase">Informasi</p>
             <ul className="grid grid-cols-2 gap-2">
               {legalLinks.filter((l) => !navLinks.some((n) => n.href === l.href)).map((l) => (
-                <li key={l.href}><Link href={l.href} className="flex min-h-12 items-center rounded-xl bg-slate-50 px-3 text-sm text-slate-600">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-xl bg-slate-50 px-3 text-sm text-slate-600">{l.label}</Link></li>
               ))}
             </ul>
           </div>

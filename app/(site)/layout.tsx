@@ -4,7 +4,6 @@ export const dynamic = "force-dynamic";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { MobileTabBar } from "@/components/MobileTabBar";
 import { waLink } from "@/lib/site";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -16,8 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="konten" className="flex-1">{children}</main>
       <Footer />
-      <WhatsAppFloat />
-      <MobileTabBar waHref={waLink("Halo ZDE, saya butuh bantuan.")} />
+      <WhatsAppFloat href={waLink("Halo ZDE, saya ingin bertanya tentang layanan Anda.")} />
     </>
   );
 }
