@@ -27,10 +27,10 @@ export interface Service {
 }
 
 /**
- * Katalog layanan. Harga di sini = harga yang dikirim ke DOKU (tanpa biaya tambahan).
- * Ubah harga hanya di file ini.
+ * Katalog layanan BAWAAN. Harga & status aktif bisa ditimpa dari /admin → Layanan & Harga
+ * (lihat lib/catalog.ts). Harga final = harga yang dikirim ke DOKU (tanpa biaya tambahan).
  */
-export const services: Service[] = [
+export const baseServices: Service[] = [
   {
     slug: "convert-txt-vcf",
     name: "Convert TXT (Data Kontak) ke VCF",
@@ -159,11 +159,6 @@ export const services: Service[] = [
     packages: [],
   },
 ];
-
-export const getService = (slug: string) => services.find((s) => s.slug === slug);
-
-export const getPackage = (slug: string, packageId: string) =>
-  getService(slug)?.packages.find((p) => p.id === packageId);
 
 export const startingPrice = (s: Service) =>
   s.packages.length ? Math.min(...s.packages.map((p) => p.price)) : null;

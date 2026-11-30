@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight, ChevronRight, LayoutGrid, Info, ListChecks, CreditCard, PackageSearch, HelpCircle } from "lucide-react";
 import { Logo } from "./Logo";
-import { navLinks, legalLinks } from "@/lib/site";
+import { navLinks, legalLinks } from "@/lib/nav";
 
 const NAV_ICONS: Record<string, typeof LayoutGrid> = { "/#layanan": LayoutGrid, "/#tentang": Info, "/#cara-pesan": ListChecks, "/#pembayaran": CreditCard, "/#faq": HelpCircle, "/cek-pesanan": PackageSearch };
 

@@ -28,7 +28,7 @@ export default async function AdminOrderPage({ params }: Props) {
   ];
   return (
     <div className="mx-auto max-w-5xl p-6">
-      <Link href="/admin" className="text-sm text-brand-600">← Kembali</Link>
+      <Link href="/admin/pesanan" className="text-sm text-brand-600">← Kembali ke Pesanan</Link>
       <h1 className="mt-3 mb-6 text-2xl font-bold">Detail Pesanan</h1>
       {o.needs_review ? <p className="mb-4 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">⚠ Notifikasi dengan nominal berbeda pernah diterima untuk order ini. Periksa log pembayaran.</p> : null}
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">

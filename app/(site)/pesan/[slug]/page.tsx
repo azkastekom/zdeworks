@@ -3,7 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { OrderForm } from "@/components/OrderForm";
 import { DokuBadge, PaymentStrip } from "@/components/PaymentMethods";
-import { getService } from "@/lib/services";
+import { getService } from "@/lib/catalog";
 
 export const metadata: Metadata = { title: "Form Pemesanan", robots: { index: false } };
 

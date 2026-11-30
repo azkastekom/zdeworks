@@ -72,3 +72,18 @@ Tanpa Docker: `npm ci && npm run build`, lalu jalankan `node .next/standalone/se
 ## Logo metode pembayaran
 
 Logo di `public/payments/*.svg` diambil dari Wikimedia Commons (berkas logo resmi masing-masing penyedia), kecuali **ShopeePay** yang belum tersedia di sumber bebas sehingga sementara disusun dari ikon Shopee (simple-icons, CC0) + teks. Sebelum produksi, sebaiknya semua logo diganti dengan aset resmi dari brand kit DOKU / masing-masing penyedia. Logo hanya ditampilkan untuk channel yang aktif di `PAYMENT_CHANNELS`.
+
+## Panel admin (`/admin`)
+
+Login dengan `ADMIN_PASSWORD`. Menu:
+
+| Menu | Fungsi |
+|---|---|
+| Dashboard | Pendapatan, pesanan hari ini, yang perlu diproses, promo tayang, pesan baru |
+| Pesanan | Cari/filter, detail + log pembayaran, ubah status, **ekspor CSV** |
+| Promo & Event | **Panel event kanan bawah** (gaya Shopee) & **popup promo**: gambar, tautan, teks tombol, jadwal tayang (WIB), frekuensi (per sesi/hari/sekali/selalu), halaman (semua/beranda), prioritas, statistik dilihat/klik/CTR |
+| Layanan & Harga | Ubah nama/harga paket, tambah/hapus paket, sembunyikan layanan, kembalikan ke bawaan. Harga = yang ditagihkan lewat DOKU |
+| Pesan Masuk | Pesan form Hubungi Kami, tandai dibaca, balas email/WhatsApp, hapus |
+| Pengaturan | Nama usaha, NIB, alamat, email, **WhatsApp CS**, jam operasional (menimpa env `COMPANY_*`) |
+
+Data admin & gambar promo disimpan di folder data (`DATABASE_PATH`, default `./data/zde.db` + `./data/uploads/`). **Butuh server dengan penyimpanan permanen** (VPS/Docker dengan volume). Hosting serverless seperti Vercel tidak menyimpan file SQLite/unggahan secara permanen.
