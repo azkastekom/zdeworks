@@ -1,1 +1,70 @@
-# zdeworks
+# ZDE Works — Website Zan Digital Ekonomi
+
+Website layanan digital ZDE (Next.js 15 + Tailwind CSS 4) lengkap dengan pemesanan, pembayaran **DOKU Checkout (Sandbox → Production)**, webhook terverifikasi, Cek Pesanan, halaman legal, dan dashboard admin. Disiapkan untuk review merchant DOKU/DANA.
+
+## Fitur
+
+- **Beranda interaktif**: globe orbit (canvas, bisa diseret), animasi scroll, filter Lini Bisnis, pratinjau gratis konversi TXT→VCF di browser, FAQ accordion, counter, dan tombol WhatsApp melayang.
+- **Halaman wajib**: `/`, `/layanan`, `/layanan/[slug]`, `/pesan/[slug]`, `/bayar/[invoice]`, `/cek-pesanan`, `/tentang-kami`, `/hubungi-kami`, `/faq`, `/syarat-ketentuan`, `/kebijakan-privasi`, `/pengiriman-dan-pengembalian-dana`, `/admin`.
+- **Alur pesan**: pilih paket (harga pasti) → data pemesan → ringkasan + centang S&K/Privasi → DOKU Checkout → halaman status (auto-refresh).
+- **DOKU**: signature HMAC-SHA256 (`lib/doku.ts`), webhook `POST /api/doku/notify` dengan verifikasi signature, cek nominal, update idempoten, dan log mentah di `payment_logs`. Cadangan cek status lewat `POST /api/cron/check-pending`.
+- **Admin** (`/admin`): login password, statistik, filter/cari order, detail + log pembayaran, ubah status (PROCESSING / DELIVERED / REFUNDED), dan pesan masuk dari form kontak.
+- **Keamanan**: header keamanan (HSTS, X-Frame-Options, dll.), rate limit di form/lookup/login, honeypot anti-bot, kode order acak, tidak ada secret di frontend, data kontak tidak dicatat di log.
+
+## Menjalankan lokal
+
+```bash
+cp .env.example .env      # isi seperlunya
+npm install
+npm run dev               # http://localhost:3000
+```
+
+Tanpa `DOKU_CLIENT_ID` di mode dev, **mode simulasi** aktif otomatis: tombol Sukses/Gagal/Expired muncul di halaman bayar agar alur bisa didemokan. Mode ini **mati otomatis** di production kecuali `PAYMENT_SIMULATION=true`.
+
+```bash
+npm test          # 19 unit test: signature, webhook T1–T6, lookup, VCF
+npm run lint      # type-check
+npm run build
+```
+
+## Deploy ke server sendiri (Docker)
+
+```bash
+cp .env.example .env   # isi DOKU_*, ADMIN_PASSWORD, SESSION_SECRET, CRON_SECRET, COMPANY_*, APP_BASE_URL
+docker compose up -d --build
+```
+
+- App listen di `127.0.0.1:3000`; pasang reverse proxy HTTPS (Caddy/Nginx + Let's Encrypt) untuk domain Anda.
+- Database SQLite di volume `zde-data` (`/app/data/zde.db`). Backup cukup salin file ini secara berkala.
+- Daftarkan **Notification URL** di dashboard DOKU: `https://domainanda.com/api/doku/notify`.
+- Cron tiap 5 menit (cadangan bila webhook terlambat + kedaluwarsakan order):
+  ```
+  */5 * * * * curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" https://domainanda.com/api/cron/check-pending
+  ```
+
+Tanpa Docker: `npm ci && npm run build`, lalu jalankan `node .next/standalone/server.js` (salin `public/` dan `.next/static/` ke `.next/standalone/`), di bawah systemd/pm2.
+
+## Konfigurasi konten
+
+| Yang diubah | Lokasi |
+|---|---|
+| Layanan, paket & harga | `lib/services.ts` |
+| Identitas usaha (nama legal, NIB, alamat, email, WA, jam) | env `COMPANY_*` |
+| Channel bayar yang tampil (hanya yang aktif di DOKU) | env `PAYMENT_CHANNELS` |
+| Angka kebijakan (refund, retensi, SLA) | `policy` di `lib/site.ts` |
+| FAQ | `lib/faq.ts` |
+
+## Wajib diisi sebelum submit ke DOKU/DANA
+
+1. `COMPANY_LEGAL_NAME`, `COMPANY_NIB`, alamat lengkap, email domain resmi, nomor WA CS asli.
+2. Konfirmasi harga paket di `lib/services.ts` (harga TXT→VCF & API saat ini adalah usulan).
+3. Konfirmasi angka kebijakan refund/retensi di `lib/site.ts`.
+4. `PAYMENT_CHANNELS` sesuai channel yang benar-benar aktif.
+5. Ganti chip nama metode bayar dengan logo resmi bila diminta reviewer.
+6. Jalankan uji sandbox T1–T8 dan simpan screenshot.
+
+## Batasan yang diketahui
+
+- Pengiriman hasil (email/WA otomatis) dan unggah file belum diotomasi; admin mengirim hasil manual lalu menandai `DELIVERED`. Pelanggan mengirim file input via email/WA dengan kode order.
+- Rate limiter in-memory (cukup untuk satu instance).
+- Endpoint & format DOKU mengikuti spesifikasi; cocokkan lagi dengan dokumentasi resmi DOKU saat memasukkan kredensial sandbox.
