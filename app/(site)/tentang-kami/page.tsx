@@ -18,7 +18,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero title="Tentang ZDE" subtitle="Connect · Innovate · Grow — mitra layanan digital untuk bisnis Indonesia." crumbs={[{ label: "Tentang Kami" }]} />
-      <section className="py-16">
+      <section className="py-10 sm:py-16">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <h2 className="section-title">Zan Digital Ekonomi</h2>
@@ -30,7 +30,7 @@ export default function AboutPage() {
           </Reveal>
         </div>
       </section>
-      <section className="bg-brand-50 py-16">
+      <section className="bg-brand-50 py-10 sm:py-16">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <Reveal className="card p-8"><Target className="size-8 text-brand-600" aria-hidden /><h3 className="mt-4 text-xl font-bold">Visi</h3><p className="mt-2 text-slate-600">Menjadi mitra layanan digital terpercaya yang membantu pelaku usaha Indonesia bekerja lebih efisien.</p></Reveal>
           <Reveal delay={100} className="card p-8"><Rocket className="size-8 text-accent-500" aria-hidden /><h3 className="mt-4 text-xl font-bold">Misi</h3>
@@ -45,7 +45,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <section className="py-16">
+      <section className="py-10 sm:py-16">
         <div className="container-x max-w-3xl">
           <div className="card p-8">
             <h2 className="flex items-center gap-3 text-xl font-bold"><Building2 className="size-6 text-brand-600" aria-hidden /> Legalitas &amp; Identitas Usaha</h2>

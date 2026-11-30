@@ -16,7 +16,7 @@ export default function FaqPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero title="Pertanyaan yang Sering Diajukan" subtitle="Tidak menemukan jawaban? Hubungi CS kami." crumbs={[{ label: "FAQ" }]} />
-      <section className="py-16"><div className="container-x max-w-3xl"><FaqAccordion items={faqs} /></div></section>
+      <section className="py-10 sm:py-16"><div className="container-x max-w-3xl"><FaqAccordion items={faqs} /></div></section>
       <CtaBanner />
     </>
   );

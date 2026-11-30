@@ -1,16 +1,23 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Loader2, Lock, ShieldCheck, ArrowRight } from "lucide-react";
 import type { Service } from "@/lib/services";
 import { rupiah } from "@/lib/format";
+import { MobileActionBar } from "./MobileActionBar";
 
 export function OrderForm({ service, initialPackage }: { service: Service; initialPackage?: string }) {
   const [pkgId, setPkgId] = useState(service.packages.find((p) => p.id === initialPackage)?.id ?? service.packages[0]!.id);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const pkg = service.packages.find((p) => p.id === pkgId)!;
+  const errorRef = useRef<HTMLParagraphElement>(null);
+
+  // di HP, pesan error ada di bawah form — gulir ke sana agar terlihat
+  useEffect(() => {
+    if (error) errorRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [error]);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,14 +51,14 @@ export function OrderForm({ service, initialPackage }: { service: Service; initi
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-[1fr_380px]" noValidate={false}>
-      <div className="space-y-8">
-        <fieldset className="card p-6">
+    <form onSubmit={onSubmit} className="grid gap-5 sm:gap-8 lg:grid-cols-[1fr_380px]">
+      <div className="space-y-5 sm:space-y-8">
+        <fieldset className="card p-4 sm:p-6">
           <legend className="sr-only">Pilih paket</legend>
           <h2 className="mb-4 flex items-center gap-3 text-lg font-bold"><span className="grid size-7 place-items-center rounded-full bg-accent-500 text-xs text-white">1</span>Pilih paket</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
             {service.packages.map((p) => (
-              <label key={p.id} className={`relative cursor-pointer rounded-xl border-2 p-4 transition ${pkgId === p.id ? "border-brand-600 bg-brand-50" : "border-slate-100 hover:border-brand-100"}`}>
+              <label key={p.id} className={`relative cursor-pointer rounded-xl border-2 p-3.5 transition sm:p-4 ${pkgId === p.id ? "border-brand-600 bg-brand-50" : "border-slate-100 hover:border-brand-100"}`}>
                 <input type="radio" name="package" value={p.id} checked={pkgId === p.id} onChange={() => setPkgId(p.id)} className="sr-only" />
                 <span className="block font-semibold text-navy-900">{p.name}</span>
                 <span className="block text-xs text-slate-500">{p.detail}</span>
@@ -62,7 +69,7 @@ export function OrderForm({ service, initialPackage }: { service: Service; initi
           </div>
         </fieldset>
 
-        <fieldset className="card space-y-5 p-6">
+        <fieldset className="card space-y-5 p-4 sm:p-6">
           <legend className="sr-only">Data pemesan</legend>
           <h2 className="flex items-center gap-3 text-lg font-bold"><span className="grid size-7 place-items-center rounded-full bg-accent-500 text-xs text-white">2</span>Data pemesan</h2>
           <div>
@@ -109,17 +116,23 @@ export function OrderForm({ service, initialPackage }: { service: Service; initi
               <span className="font-display text-2xl font-bold text-navy-900">{rupiah(pkg.price)}</span>
             </div>
             <label className="flex cursor-pointer gap-3 rounded-xl bg-brand-50 p-3 text-xs leading-relaxed text-slate-600">
-              <input type="checkbox" name="agree" required className="mt-0.5 size-4 shrink-0 accent-brand-600" />
+              <input type="checkbox" name="agree" required className="mt-0.5 size-5 shrink-0 accent-brand-600 lg:size-4" />
               <span>Saya telah membaca dan menyetujui <Link href="/syarat-ketentuan" target="_blank" className="font-semibold text-brand-600">Syarat &amp; Ketentuan</Link>, <Link href="/kebijakan-privasi" target="_blank" className="font-semibold text-brand-600">Kebijakan Privasi</Link>, serta <Link href="/pengiriman-dan-pengembalian-dana" target="_blank" className="font-semibold text-brand-600">Kebijakan Refund</Link>.</span>
             </label>
-            {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-rose-700">{error}</p>}
-            <button type="submit" disabled={loading} className="btn-primary w-full py-3.5">
+            {error && <p ref={errorRef} role="alert" className="rounded-xl bg-rose-50 p-3 text-rose-700">{error}</p>}
+            <button type="submit" disabled={loading} className="btn-primary hidden w-full py-3.5 lg:flex">
               {loading ? <><Loader2 className="size-4 animate-spin" aria-hidden /> Memproses…</> : <><Lock className="size-4" aria-hidden /> Bayar {rupiah(pkg.price)} <ArrowRight className="size-4" aria-hidden /></>}
             </button>
             <p className="flex items-center justify-center gap-1.5 text-xs text-slate-400"><ShieldCheck className="size-4" aria-hidden /> Anda akan diarahkan ke halaman pembayaran DOKU</p>
           </div>
         </div>
       </aside>
+
+      <MobileActionBar label={`Total · ${pkg.name}`} value={rupiah(pkg.price)}>
+        <button type="submit" disabled={loading} className="btn-primary shrink-0 px-5 py-3.5">
+          {loading ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Lock className="size-4" aria-hidden />} Bayar
+        </button>
+      </MobileActionBar>
     </form>
   );
 }

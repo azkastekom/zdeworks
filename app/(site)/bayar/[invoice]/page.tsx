@@ -13,7 +13,7 @@ export default async function PayPage({ params }: Props) {
   const o = getOrder(decodeURIComponent(invoice));
   if (!o) notFound();
   return (
-    <section className="bg-brand-50/60 py-16">
+    <section className="bg-brand-50/60 py-10 sm:py-16">
       <div className="container-x">
         <PaymentStatus
           invoice={o.invoice_number}

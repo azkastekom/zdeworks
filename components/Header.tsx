@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronRight, Home, LayoutGrid, Info, Phone, PackageSearch, HelpCircle } from "lucide-react";
 import { Logo } from "./Logo";
-import { navLinks } from "@/lib/site";
+import { navLinks, legalLinks } from "@/lib/site";
+
+const NAV_ICONS: Record<string, typeof Home> = { "/": Home, "/layanan": LayoutGrid, "/tentang-kami": Info, "/hubungi-kami": Phone, "/cek-pesanan": PackageSearch };
 
 export function Header() {
   const pathname = usePathname();
@@ -26,11 +28,19 @@ export function Header() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // kunci scroll halaman saat menu mobile terbuka
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+  }, [open]);
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-white/85 shadow-[0_6px_30px_-15px_rgb(11_46_107/0.35)] backdrop-blur-xl" : "bg-white"}`}>
-      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled && !open ? "bg-white/85 shadow-[0_6px_30px_-15px_rgb(11_46_107/0.35)] backdrop-blur-xl" : "bg-white"}`}>
+      <div className="container-x flex h-[60px] items-center justify-between gap-6 lg:h-[72px]">
         <Logo />
         <nav aria-label="Menu utama" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -66,20 +76,34 @@ export function Header() {
       </div>
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-slate-100 bg-white transition-[max-height] duration-300 lg:hidden ${open ? "max-h-[480px]" : "max-h-0 border-transparent"}`}
+        hidden={!open}
+        className="fixed inset-x-0 top-[60px] bottom-0 z-50 overflow-y-auto bg-white lg:hidden"
       >
-        <ul className="container-x flex flex-col py-3">
-          {navLinks.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className={`block rounded-xl px-3 py-3 font-medium ${isActive(l.href) ? "bg-brand-50 text-brand-600" : "text-navy-900"}`}>
-                {l.label}
-              </Link>
-            </li>
-          ))}
-          <li className="pt-2 pb-1">
-            <Link href="/layanan" className="btn-primary w-full">Pesan Sekarang</Link>
-          </li>
-        </ul>
+        <div className="container-x space-y-6 py-5 pb-[calc(96px+env(safe-area-inset-bottom))]">
+          <ul className="space-y-1.5">
+            {navLinks.map((l) => {
+              const Icon = NAV_ICONS[l.href] ?? HelpCircle;
+              return (
+                <li key={l.href}>
+                  <Link href={l.href} className={`flex min-h-14 items-center gap-4 rounded-2xl px-4 font-semibold transition active:scale-[0.98] ${isActive(l.href) ? "bg-brand-50 text-brand-600" : "text-navy-900 active:bg-slate-50"}`}>
+                    <span className={`grid size-10 place-items-center rounded-xl ${isActive(l.href) ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-600"}`}><Icon className="size-5" aria-hidden /></span>
+                    <span className="flex-1">{l.label}</span>
+                    <ChevronRight className="size-5 text-slate-300" aria-hidden />
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <Link href="/layanan" className="btn-primary w-full py-4 text-base">Pesan Sekarang <ArrowRight className="size-5" aria-hidden /></Link>
+          <div>
+            <p className="mb-2 px-1 text-xs font-semibold tracking-wide text-slate-400 uppercase">Informasi</p>
+            <ul className="grid grid-cols-2 gap-2">
+              {legalLinks.filter((l) => !navLinks.some((n) => n.href === l.href)).map((l) => (
+                <li key={l.href}><Link href={l.href} className="flex min-h-12 items-center rounded-xl bg-slate-50 px-3 text-sm text-slate-600">{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
       <div className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-brand-600 to-accent-500 transition-[width] duration-150" style={{ width: `${progress}%` }} aria-hidden />
     </header>

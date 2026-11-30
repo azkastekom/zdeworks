@@ -16,7 +16,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
   return (
     <>
       <PageHero title="Form Pemesanan" subtitle={s.name} crumbs={[{ href: "/layanan", label: "Lini Bisnis" }, { href: `/layanan/${s.slug}`, label: s.name }, { label: "Pesan" }]} />
-      <section className="bg-brand-50/50 py-12">
+      <section className="bg-brand-50/50 py-5 sm:py-12">
         <div className="container-x"><OrderForm service={s} initialPackage={paket} /></div>
       </section>
     </>

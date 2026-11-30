@@ -7,7 +7,7 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat WhatsApp Customer Service ZDE"
-      className="group fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lift transition hover:scale-105"
+      className="group fixed right-5 bottom-5 z-40 hidden size-14 lg:grid place-items-center rounded-full bg-[#25D366] text-white shadow-lift transition hover:scale-105"
     >
       <span className="absolute inset-0 rounded-full bg-[#25D366] [animation:pulse-ring_2s_ease-out_infinite]" aria-hidden />
       <svg viewBox="0 0 32 32" className="relative size-7 fill-current" aria-hidden>

@@ -29,13 +29,13 @@ export default function HomePage() {
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--color-brand-100),transparent_55%)]" aria-hidden />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgb(11_46_107/0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgb(11_46_107/0.04)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden />
-        <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
+        <div className="container-x relative grid items-center gap-6 pt-8 pb-6 sm:gap-10 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
           <div>
             <Reveal>
               <span className="eyebrow"><MapPin className="size-3.5" aria-hidden /> Semarang, Jawa Tengah</span>
             </Reveal>
             <Reveal delay={80}>
-              <h1 className="mt-5 text-4xl leading-[1.12] font-extrabold tracking-tight sm:text-5xl lg:text-[2.6rem] xl:text-[2.95rem]">
+              <h1 className="mt-4 text-[2.05rem] leading-[1.12] sm:mt-5 font-extrabold tracking-tight sm:text-5xl lg:text-[2.6rem] xl:text-[2.95rem]">
                 Solusi Layanan Digital &amp; Otomasi Terpadu untuk{" "}
                 <span className="relative inline-block bg-gradient-to-r from-brand-600 to-brand-500 bg-clip-text text-transparent">
                   Kebutuhan Bisnis Anda
@@ -46,21 +46,21 @@ export default function HomePage() {
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:mt-7 sm:text-lg">
                 Menyediakan layanan pengelolaan sistem digital, konversi dokumen, dan perangkat lunak pendukung operasional yang cepat, aman, dan transparan.
               </p>
             </Reveal>
-            <Reveal delay={240} className="mt-8 flex flex-wrap gap-3">
-              <Link href="/layanan" className="btn-secondary">Lihat Lini Bisnis</Link>
-              <Link href="/layanan" className="btn-primary">Pesan Sekarang <ArrowRight className="size-4" aria-hidden /></Link>
+            <Reveal delay={240} className="mt-7 grid grid-cols-2 gap-3 sm:mt-8 sm:flex sm:flex-wrap">
+              <Link href="/layanan" className="btn-secondary px-4 whitespace-nowrap sm:px-6">Lihat Lini Bisnis</Link>
+              <Link href="/layanan" className="btn-primary px-4 whitespace-nowrap sm:px-6">Pesan Sekarang <ArrowRight className="hidden size-4 sm:block" aria-hidden /></Link>
             </Reveal>
-            <Reveal delay={320} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500">
+            <Reveal delay={320} className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 sm:mt-10 sm:gap-x-6 sm:text-sm">
               <span className="flex items-center gap-2"><Lock className="size-4 text-brand-600" aria-hidden /> Pembayaran via DOKU</span>
               <span className="flex items-center gap-2"><BadgeCheck className="size-4 text-brand-600" aria-hidden /> Harga final, tanpa biaya tersembunyi</span>
             </Reveal>
           </div>
 
-          <Reveal delay={150} className="relative mx-auto aspect-square w-full max-w-[560px]">
+          <Reveal delay={150} className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-[560px]">
             <div className="absolute inset-[6%] rounded-full bg-gradient-to-br from-brand-50 to-brand-100" aria-hidden />
             <OrbitGlobe />
             {[
@@ -68,20 +68,20 @@ export default function HomePage() {
               { label: "Cepat", pos: "top-[30%] left-0", delay: "1.5s" },
               { label: "Transparan", pos: "bottom-[14%] right-[2%]", delay: "3s" },
             ].map((b) => (
-              <span key={b.label} className={`absolute ${b.pos} flex animate-float items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-navy-900 shadow-lift backdrop-blur`} style={{ animationDelay: b.delay }}>
+              <span key={b.label} className={`absolute ${b.pos} flex animate-float items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs sm:gap-2 sm:px-4 sm:py-2 sm:text-sm font-semibold text-navy-900 shadow-lift backdrop-blur`} style={{ animationDelay: b.delay }}>
                 <span className="size-2.5 rounded-full bg-accent-500" aria-hidden />{b.label}
               </span>
             ))}
-            <p className="absolute bottom-0 left-1/2 -translate-x-1/2 text-xs text-slate-400">Seret globe untuk memutar</p>
+            <p className="absolute bottom-0 left-1/2 hidden -translate-x-1/2 text-xs text-slate-400 sm:block">Seret globe untuk memutar</p>
           </Reveal>
         </div>
 
         {/* 4 keunggulan */}
-        <div className="container-x relative pb-16">
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-x relative pb-12 sm:pb-16">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {FEATURES.map((f, i) => (
               <Reveal as="li" key={f.title} delay={i * 90}>
-                <div className="group card flex items-center gap-4 p-5 transition hover:-translate-y-1 hover:border-brand-100 hover:shadow-lift">
+                <div className="group card flex h-full flex-col items-start gap-3 p-4 transition sm:flex-row sm:items-center sm:gap-4 sm:p-5 hover:-translate-y-1 hover:border-brand-100 hover:shadow-lift">
                   <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:rotate-6 group-hover:bg-brand-600 group-hover:text-white">
                     <f.icon className="size-6" aria-hidden />
                   </span>
@@ -97,10 +97,10 @@ export default function HomePage() {
       </section>
 
       {/* MITRA DIGITAL */}
-      <section className="bg-brand-50 py-20">
+      <section className="bg-brand-50 py-14 sm:py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <Reveal className="relative">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white to-brand-100 p-10 shadow-soft">
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white to-brand-100 p-6 shadow-soft sm:p-10">
               <Image src="/images/zde-icon.png" alt="" width={400} height={309} className="mx-auto w-4/5 animate-float drop-shadow-xl" />
               <div className="absolute right-6 bottom-6 rounded-2xl bg-navy-900 px-5 py-3 text-white shadow-lift">
                 <p className="font-display font-semibold">Semarang</p>
@@ -117,18 +117,18 @@ export default function HomePage() {
             <p className="mt-4 leading-relaxed text-slate-600">
               Kami beroperasi sesuai regulasi yang berlaku dan mengutamakan keakuratan serta keamanan data setiap pengguna.
             </p>
-            <dl className="mt-8 grid grid-cols-3 gap-4">
-              <div className="rounded-2xl bg-white p-4 text-center shadow-soft">
+            <dl className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
+              <div className="rounded-2xl bg-white p-3 text-center shadow-soft sm:p-4">
                 <dt className="text-xs text-slate-500">Lini layanan</dt>
-                <dd className="font-display text-3xl font-bold text-navy-900"><CountUp to={services.length} /></dd>
+                <dd className="font-display text-2xl font-bold text-navy-900 sm:text-3xl"><CountUp to={services.length} /></dd>
               </div>
-              <div className="rounded-2xl bg-white p-4 text-center shadow-soft">
+              <div className="rounded-2xl bg-white p-3 text-center shadow-soft sm:p-4">
                 <dt className="text-xs text-slate-500">Metode bayar</dt>
-                <dd className="font-display text-3xl font-bold text-navy-900"><CountUp to={channelCount} /></dd>
+                <dd className="font-display text-2xl font-bold text-navy-900 sm:text-3xl"><CountUp to={channelCount} /></dd>
               </div>
-              <div className="rounded-2xl bg-white p-4 text-center shadow-soft">
+              <div className="rounded-2xl bg-white p-3 text-center shadow-soft sm:p-4">
                 <dt className="text-xs text-slate-500">Maks. waktu dokumen</dt>
-                <dd className="font-display text-3xl font-bold text-navy-900"><CountUp to={24} suffix=" jam" /></dd>
+                <dd className="font-display text-2xl font-bold text-navy-900 sm:text-3xl"><CountUp to={24} /><span className="text-base sm:text-xl"> jam</span></dd>
               </div>
             </dl>
             <Link href="/tentang-kami" className="btn-secondary mt-8">Selengkapnya <ArrowRight className="size-4" aria-hidden /></Link>
@@ -137,22 +137,22 @@ export default function HomePage() {
       </section>
 
       {/* LINI BISNIS */}
-      <section id="lini-bisnis" className="py-20">
+      <section id="lini-bisnis" className="py-14 sm:py-20">
         <div className="container-x">
-          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
             <span className="eyebrow">Layanan</span>
             <h2 className="section-title mt-4">Lini Bisnis Kami</h2>
             <p className="mt-3 text-slate-600">Beragam layanan digital dalam satu tempat. Harga dalam Rupiah, rincian ditampilkan sebelum pembayaran.</p>
           </Reveal>
-          <ServiceExplorer services={services} />
+          <ServiceExplorer services={services} mobileCarousel />
         </div>
       </section>
 
       {/* PLAYGROUND */}
-      <section className="relative overflow-hidden bg-navy-900 py-20">
+      <section className="relative overflow-hidden bg-navy-900 py-14 sm:py-20">
         <div className="pointer-events-none absolute -top-32 -left-32 size-96 rounded-full bg-brand-600/30 blur-3xl" aria-hidden />
         <div className="container-x relative">
-          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
             <span className="eyebrow bg-white/10 text-accent-500">Coba Gratis</span>
             <h2 className="section-title mt-4 text-white">Pratinjau Konversi TXT ke VCF</h2>
             <p className="mt-3 text-white/70">Tempel daftar kontak Anda dan lihat hasilnya langsung — nomor dinormalisasi ke +62 dan duplikat dibuang otomatis.</p>
@@ -162,9 +162,9 @@ export default function HomePage() {
       </section>
 
       {/* CARA PEMESANAN */}
-      <section className="bg-brand-50 py-20">
+      <section className="bg-brand-50 py-14 sm:py-20">
         <div className="container-x">
-          <Reveal className="mx-auto mb-14 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
             <span className="eyebrow">Mudah &amp; Cepat</span>
             <h2 className="section-title mt-4">Cara Pemesanan</h2>
           </Reveal>
@@ -173,9 +173,9 @@ export default function HomePage() {
       </section>
 
       {/* METODE PEMBAYARAN */}
-      <section className="py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-x">
-          <Reveal className="mx-auto mb-10 max-w-2xl text-center">
+          <Reveal className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
             <span className="eyebrow">Pembayaran</span>
             <h2 className="section-title mt-4">Metode Pembayaran</h2>
             <p className="mt-3 text-slate-600">Pembayaran aman melalui payment gateway resmi DOKU dengan banyak pilihan metode.</p>
@@ -185,7 +185,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="bg-brand-50 py-20">
+      <section className="bg-brand-50 py-14 sm:py-20">
         <div className="container-x max-w-3xl">
           <Reveal className="mb-10 text-center">
             <span className="eyebrow">FAQ</span>
