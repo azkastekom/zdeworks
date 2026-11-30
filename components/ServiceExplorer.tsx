@@ -48,9 +48,9 @@ export function ServiceExplorer({ services, withSearch = false, mobileCarousel =
 
   return (
     <div>
-      <div className="mb-6 flex flex-col items-stretch justify-between gap-3 sm:mb-8 sm:items-center md:flex-row">
-        <div className="no-scrollbar -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-          <div role="tablist" aria-label="Filter kategori layanan" className="flex w-max gap-2 sm:rounded-full sm:bg-white sm:p-1.5 sm:shadow-soft">
+      <div className="mb-6 flex flex-col items-center gap-3 sm:mb-8">
+        <div className="no-scrollbar -mx-5 w-[calc(100%+2.5rem)] overflow-x-auto px-5 sm:mx-0 sm:w-full sm:px-0">
+          <div role="tablist" aria-label="Filter kategori layanan" className="mx-auto flex w-max gap-2 sm:rounded-full sm:bg-white sm:p-1.5 sm:shadow-soft">
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -65,7 +65,7 @@ export function ServiceExplorer({ services, withSearch = false, mobileCarousel =
           </div>
         </div>
         {withSearch && (
-          <label className="relative w-full md:w-72">
+          <label className="relative w-full sm:w-80">
             <span className="sr-only">Cari layanan</span>
             <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-slate-400" aria-hidden />
             <input className="input rounded-full pl-10" placeholder="Cari layanan…" value={q} onChange={(e) => setQ(e.target.value)} />
