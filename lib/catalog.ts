@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { db } from "./db";
-import { SERVICE_CATEGORIES, SERVICE_ICONS, SERVICE_TYPES, baseServices, type Service } from "./services";
+import { SERVICE_CATEGORIES, SERVICE_ICONS, SERVICE_TOOLS, SERVICE_TYPES, baseServices, type Service } from "./services";
 
 /**
  * Katalog layanan disimpan di database (tabel `services`) dan diatur penuh dari /admin:
@@ -17,6 +17,7 @@ export const packageSchema = z.object({
   name: z.string().trim().min(2, "Nama paket minimal 2 huruf").max(80),
   detail: z.string().trim().max(120).default(""),
   price: z.number().int().min(1000, "Harga minimal Rp 1.000").max(100_000_000, "Harga maksimal Rp 100.000.000"),
+  quota: z.number().int().min(1, "Kuota minimal 1").max(10_000_000).optional(),
 });
 
 const lines = (max: number) => z.array(z.string().trim().min(1).max(160)).max(max);
@@ -41,6 +42,7 @@ export const serviceInputSchema = z
     badge: z.string().trim().max(24).optional(),
     featured: z.boolean().optional(),
     contactOnly: z.boolean().optional(),
+    tool: z.enum(SERVICE_TOOLS).optional(),
     input: z.string().trim().max(200),
     output: z.string().trim().max(200),
     benefits: lines(12),
@@ -52,13 +54,16 @@ export const serviceInputSchema = z
       ctx.addIssue({ code: "custom", path: ["packages"], message: "Minimal 1 paket harga (atau centang \"Tanpa pembayaran online\")" });
     const ids = s.packages.map((p) => p.id);
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: ["packages"], message: "ID paket tidak boleh sama" });
+    if (s.tool && !s.contactOnly && s.packages.some((p) => !p.quota))
+      ctx.addIssue({ code: "custom", path: ["packages"], message: "Isi kuota di setiap paket (layanan ini membuka tool di dashboard pelanggan)" });
   })
   .transform((s) => ({
     ...s,
     badge: s.badge || undefined,
     featured: s.featured || undefined,
     contactOnly: s.contactOnly || undefined,
-    packages: s.contactOnly ? [] : s.packages,
+    tool: s.contactOnly ? undefined : s.tool,
+    packages: s.contactOnly ? [] : s.tool ? s.packages : s.packages.map(({ quota: _q, ...p }) => p),
   }));
 
 export type ServiceInput = z.output<typeof serviceInputSchema>;

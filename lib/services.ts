@@ -3,11 +3,19 @@ export type ServiceIcon = (typeof SERVICE_ICONS)[number];
 export const SERVICE_TYPES = ["Web & API", "API", "Dokumen", "Otomasi", "Konsultasi", "Kustom"] as const;
 export const SERVICE_CATEGORIES = ["konversi", "otomasi", "konsultasi"] as const;
 
+export const SERVICE_TOOLS = ["vcf"] as const;
+export type ServiceTool = (typeof SERVICE_TOOLS)[number];
+export const TOOL_INFO: Record<ServiceTool, { name: string; unit: string; href: string }> = {
+  vcf: { name: "Konverter TXT → VCF", unit: "kontak", href: "/akun/tools/vcf" },
+};
+
 export interface ServicePackage {
   id: string;
   name: string;
   price: number;
   detail: string;
+  /** Kuota pemakaian tool di dashboard pelanggan (mis. jumlah kontak) — hanya bila layanan punya `tool`. */
+  quota?: number;
 }
 
 export interface Service {
@@ -29,6 +37,8 @@ export interface Service {
   featured?: boolean;
   /** Label pita di kartu (mis. "Hasil instan"); bila diisi kartu ditonjolkan. */
   badge?: string;
+  /** Tool di dashboard pelanggan yang terbuka setelah layanan ini dibayar. */
+  tool?: ServiceTool;
 }
 
 /**
@@ -47,6 +57,7 @@ export const baseServices: Service[] = [
     estimate: "Instan",
     featured: true,
     badge: "Hasil instan",
+    tool: "vcf",
     description:
       "Konversi daftar kontak berformat teks (satu kontak per baris: Nama, Nomor) menjadi file vCard (.vcf) standar yang dapat diimpor ke Android, iPhone, Google Contacts, maupun Outlook. Nomor dinormalisasi ke format internasional +62 dan baris duplikat dibuang otomatis.",
     benefits: [
@@ -59,9 +70,9 @@ export const baseServices: Service[] = [
     output: "File .vcf dikirim via email/WhatsApp dan tautan unduh 7 hari",
     limits: ["Maks. ukuran file 5 MB", "Jumlah kontak sesuai paket", "Data wajib milik/izin pengguna, dilarang untuk spam"],
     packages: [
-      { id: "s", name: "Hingga 500 kontak", price: 10000, detail: "Cocok untuk kebutuhan pribadi/UMKM" },
-      { id: "m", name: "Hingga 2.000 kontak", price: 20000, detail: "Untuk tim penjualan & komunitas" },
-      { id: "l", name: "Hingga 10.000 kontak", price: 45000, detail: "Untuk database pelanggan besar" },
+      { id: "s", name: "Hingga 500 kontak", price: 10000, detail: "Cocok untuk kebutuhan pribadi/UMKM", quota: 500 },
+      { id: "m", name: "Hingga 2.000 kontak", price: 20000, detail: "Untuk tim penjualan & komunitas", quota: 2000 },
+      { id: "l", name: "Hingga 10.000 kontak", price: 45000, detail: "Untuk database pelanggan besar", quota: 10000 },
     ],
   },
   {

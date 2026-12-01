@@ -7,7 +7,9 @@ import type { Service } from "@/lib/services";
 import { rupiah } from "@/lib/format";
 import { MobileActionBar } from "./MobileActionBar";
 
-export function OrderForm({ service, initialPackage }: { service: Service; initialPackage?: string }) {
+export interface OrderUser { name: string; email: string; phone: string | null }
+
+export function OrderForm({ service, initialPackage, user }: { service: Service; initialPackage?: string; user: OrderUser }) {
   const [pkgId, setPkgId] = useState(service.packages.find((p) => p.id === initialPackage)?.id ?? service.packages[0]!.id);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +35,6 @@ export function OrderForm({ service, initialPackage }: { service: Service; initi
           service: service.slug,
           package: pkgId,
           name: f.get("name"),
-          email: f.get("email"),
           phone: f.get("phone"),
           notes: f.get("notes") ?? "",
           agree: true,
@@ -41,6 +42,10 @@ export function OrderForm({ service, initialPackage }: { service: Service; initi
         }),
       });
       const data = await res.json();
+      if (res.status === 401) {
+        window.location.href = `/masuk?next=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+        return;
+      }
       if (!res.ok) throw new Error(data?.error?.message ?? "Gagal membuat pesanan");
       try { localStorage.setItem("zde:last-order", data.invoice); } catch { /* abaikan */ }
       window.location.href = data.payment_url;
@@ -74,23 +79,27 @@ export function OrderForm({ service, initialPackage }: { service: Service; initi
           <h2 className="flex items-center gap-3 text-lg font-bold"><span className="grid size-7 place-items-center rounded-full bg-accent-500 text-xs text-white">2</span>Data pemesan</h2>
           <div>
             <label htmlFor="name" className="label">Nama lengkap</label>
-            <input id="name" name="name" required minLength={2} maxLength={100} autoComplete="name" className="input" placeholder="Nama sesuai identitas" />
+            <input id="name" name="name" required minLength={2} maxLength={100} autoComplete="name" defaultValue={user.name} className="input" placeholder="Nama sesuai identitas" />
           </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="email" className="label">Email</label>
-              <input id="email" name="email" type="email" required autoComplete="email" className="input" placeholder="nama@email.com" />
-              <p className="mt-1 text-xs text-slate-400">Hasil & bukti bayar dikirim ke email ini</p>
+              <input id="email" type="email" value={user.email} readOnly className="input bg-slate-50 text-slate-500" />
+              <p className="mt-1 text-xs text-slate-400">Email akun Anda · hasil & bukti bayar dikirim ke sini</p>
             </div>
             <div>
               <label htmlFor="phone" className="label">Nomor WhatsApp</label>
-              <input id="phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel" pattern="^(\+?62|0)8[0-9]{7,12}$" className="input" placeholder="08xxxxxxxxxx" />
+              <input id="phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel" pattern="^(\+?62|0)8[0-9]{7,12}$" defaultValue={user.phone ? `0${user.phone.replace(/^62/, "")}` : ""} className="input" placeholder="08xxxxxxxxxx" />
             </div>
           </div>
           <div>
             <label htmlFor="notes" className="label">Detail kebutuhan <span className="font-normal text-slate-400">(opsional)</span></label>
             <textarea id="notes" name="notes" rows={4} maxLength={2000} className="input" placeholder={service.slug.includes("vcf") ? "Contoh: jumlah kontak ±800, file dikirim via email setelah bayar" : "Jelaskan kebutuhan Anda secara singkat"} />
-            <p className="mt-1 text-xs text-slate-400">File input dapat dikirim melalui email/WhatsApp CS setelah pembayaran, dengan menyertakan kode order.</p>
+            <p className="mt-1 text-xs text-slate-400">
+              {service.tool
+                ? "Setelah pembayaran lunas, kuota langsung masuk ke dashboard akun Anda dan tool bisa dipakai sendiri kapan saja."
+                : "File input dapat dikirim melalui email/WhatsApp CS setelah pembayaran, dengan menyertakan kode order."}
+            </p>
           </div>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
         </fieldset>

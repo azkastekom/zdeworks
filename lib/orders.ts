@@ -68,6 +68,9 @@ export interface NewOrder {
   amount: number;
   notes?: string;
   dueMinutes: number;
+  userId?: string | null;
+  tool?: string | null;
+  quota?: number | null;
 }
 
 export function createOrder(o: NewOrder) {
@@ -80,9 +83,9 @@ export function createOrder(o: NewOrder) {
       customerId, o.name, o.email.toLowerCase(), normalizePhone(o.phone),
     );
     d.prepare(
-      `INSERT INTO orders (invoice_number, customer_id, service_slug, package_id, item_name, amount, notes, payment_due_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).run(invoice, customerId, o.serviceSlug, o.packageId, o.itemName, o.amount, o.notes ?? null, due);
+      `INSERT INTO orders (invoice_number, customer_id, service_slug, package_id, item_name, amount, notes, payment_due_at, user_id, tool, quota)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).run(invoice, customerId, o.serviceSlug, o.packageId, o.itemName, o.amount, o.notes ?? null, due, o.userId ?? null, o.tool ?? null, o.quota ?? null);
   })();
   return getOrder(invoice)!;
 }

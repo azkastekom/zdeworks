@@ -91,6 +91,44 @@ CREATE TABLE IF NOT EXISTS services (
 );
 CREATE INDEX IF NOT EXISTS idx_services_order ON services(sort_order);
 
+CREATE TABLE IF NOT EXISTS users (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE,
+  phone TEXT,
+  password_hash TEXT,
+  google_sub TEXT UNIQUE,
+  is_disabled INTEGER NOT NULL DEFAULT 0,
+  last_login_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
+CREATE TABLE IF NOT EXISTS user_sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_user_sessions_user ON user_sessions(user_id);
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL,
+  used_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
+CREATE TABLE IF NOT EXISTS tool_usage (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  tool TEXT NOT NULL,
+  units INTEGER NOT NULL,
+  note TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_tool_usage_user ON tool_usage(user_id, tool);
+
 CREATE TABLE IF NOT EXISTS contact_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -126,7 +164,33 @@ export function resetDbForTests() {
 function migrate(d: Database.Database) {
   const cols = (t: string) => (d.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[]).map((c) => c.name);
   if (!cols("contact_messages").includes("is_read")) d.exec("ALTER TABLE contact_messages ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0");
+  const orderCols = cols("orders");
+  if (!orderCols.includes("user_id")) d.exec("ALTER TABLE orders ADD COLUMN user_id TEXT");
+  if (!orderCols.includes("quota")) d.exec("ALTER TABLE orders ADD COLUMN quota INTEGER");
+  if (!orderCols.includes("tool")) d.exec("ALTER TABLE orders ADD COLUMN tool TEXT");
+  d.exec("CREATE INDEX IF NOT EXISTS idx_orders_user ON orders(user_id, created_at)");
   seedServices(d);
+  upgradeVcfTool(d);
+}
+
+/** Database yang sudah terisi sebelum ada fitur tool: hubungkan layanan Convert TXT→VCF ke konverter + kuota. */
+function upgradeVcfTool(d: Database.Database) {
+  if (d.prepare("SELECT 1 FROM settings WHERE key = 'services_tool_v1'").get()) return;
+  const base = baseServices.find((s) => s.slug === "convert-txt-vcf");
+  const row = d.prepare("SELECT data_json FROM services WHERE slug = 'convert-txt-vcf'").get() as { data_json: string } | undefined;
+  d.transaction(() => {
+    if (row && base) {
+      try {
+        const data = JSON.parse(row.data_json) as { tool?: string; packages?: { id: string; quota?: number }[] };
+        if (!data.tool) {
+          data.tool = "vcf";
+          for (const p of data.packages ?? []) p.quota ??= base.packages.find((b) => b.id === p.id)?.quota;
+          d.prepare("UPDATE services SET data_json = ? WHERE slug = 'convert-txt-vcf'").run(JSON.stringify(data));
+        }
+      } catch { /* biarkan */ }
+    }
+    d.prepare("INSERT INTO settings (key, value) VALUES ('services_tool_v1', '1')").run();
+  })();
 }
 
 /**
