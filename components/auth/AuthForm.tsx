@@ -53,7 +53,7 @@ export function AuthForm({
     body.next = next;
     body.token = token;
     body.turnstile = f.get("cf-turnstile-response");
-    if (mode === "register") body.agree = f.get("agree") === "on";
+    if (mode === "register") body.agree = true; // persetujuan lewat teks "Dengan mendaftar…" di atas tombol
     setLoading(true);
     try {
       const res = await fetch(ENDPOINT[mode], { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -82,12 +82,17 @@ export function AuthForm({
 
   return (
     <div className="space-y-5">
-      {google && (mode === "login" || mode === "register") && (
+      {(mode === "login" || mode === "register") && (
         <>
-          <a href={`/api/auth/google${q}`} className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-ink-900/10 bg-white text-sm font-semibold text-navy-900 transition hover:border-brand-600 hover:bg-brand-50">
-            <GoogleIcon /> Lanjutkan dengan Google
+          <a
+            href={`/api/auth/google${q}`}
+            onClick={(e) => { if (!google) { e.preventDefault(); setError("Masuk dengan Google sedang disiapkan. Untuk sementara gunakan email di bawah."); } }}
+            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-[10px] border border-ink-900/12 bg-white text-[15px] font-medium text-ink-900 transition-colors duration-150 hover:border-ink-900/24 hover:bg-brand-50"
+          >
+            <GoogleIcon /> {mode === "register" ? "Daftar dengan Google" : "Lanjutkan dengan Google"}
           </a>
-          <div className="flex items-center gap-3 text-xs text-ink-500"><span className="h-px flex-1 bg-slate-200" />atau<span className="h-px flex-1 bg-slate-200" /></div>
+          {mode === "register" && <p className="-mt-2 text-center text-xs text-ink-500">Satu klik. Nama dan email terisi otomatis dari akun Google Anda</p>}
+          <div className="flex items-center gap-3 text-xs text-ink-500"><span className="h-px flex-1 bg-ink-900/8" />{mode === "register" ? "atau daftar dengan email" : "atau"}<span className="h-px flex-1 bg-ink-900/8" /></div>
         </>
       )}
 
@@ -107,12 +112,6 @@ export function AuthForm({
               <input id="email" name="email" type="email" required maxLength={150} autoComplete="email" className="input" placeholder="kamu@email.com" />
             </div>
           )}
-          {mode === "register" && (
-            <div>
-              <label htmlFor="phone" className="label">Nomor WhatsApp</label>
-              <input id="phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel" pattern="^(\+?62|0)8[0-9]{7,12}$" className="input" placeholder="08xxxxxxxxxx" />
-            </div>
-          )}
           {mode !== "forgot" && (
             <div>
               <label htmlFor="password" className="label">{mode === "reset" ? "Password baru" : "Password"}</label>
@@ -129,10 +128,9 @@ export function AuthForm({
           {mode === "register" && (
             <>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-              <label className="flex cursor-pointer gap-3 text-xs leading-relaxed text-ink-600">
-                <input type="checkbox" name="agree" required className="mt-0.5 size-4 shrink-0 accent-brand-600" />
-                <span>Saya menyetujui <Link href="/syarat-ketentuan" target="_blank" className="font-semibold text-navy-900">Syarat &amp; Ketentuan</Link> dan <Link href="/kebijakan-privasi" target="_blank" className="font-semibold text-navy-900">Kebijakan Privasi</Link>.</span>
-              </label>
+              <p className="text-xs leading-relaxed text-ink-500">
+                Dengan mendaftar, Anda menyetujui <Link href="/syarat-ketentuan" target="_blank" className="font-medium text-navy-900 underline-offset-2 hover:underline">Syarat &amp; Ketentuan</Link> dan <Link href="/kebijakan-privasi" target="_blank" className="font-medium text-navy-900 underline-offset-2 hover:underline">Kebijakan Privasi</Link>
+              </p>
             </>
           )}
           {turnstileSiteKey && mode !== "reset" && (
@@ -142,7 +140,7 @@ export function AuthForm({
             </>
           )}
           {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-          <button type="submit" disabled={loading} className="btn-secondary w-full py-3.5">
+          <button type="submit" disabled={loading} className="btn-secondary min-h-12 w-full">
             {loading && <Loader2 className="size-4 animate-spin" aria-hidden />} {submitLabel}
           </button>
         </form>

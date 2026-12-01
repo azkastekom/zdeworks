@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getPackage, getService } from "@/lib/catalog";
-import { createOrder, logPayment, setPaymentUrl } from "@/lib/orders";
+import { createOrder, logPayment, normalizePhone, setPaymentUrl } from "@/lib/orders";
+import { updateProfile } from "@/lib/users";
 import { createPayment, buildPaymentBody, dokuConfigured, simulationEnabled, DokuError } from "@/lib/doku";
 import { clientIp, rateLimit } from "@/lib/security";
 import { site } from "@/lib/site";
@@ -31,6 +32,8 @@ export async function POST(req: Request) {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return err(400, "invalid_input", parsed.error.issues[0]?.message ?? "Data tidak valid");
   const input = parsed.data;
+
+  if (normalizePhone(input.phone) !== user.phone || input.name !== user.name) updateProfile(user.id, { name: input.name, phone: input.phone });
 
   const service = getService(input.service);
   const pkg = getPackage(input.service, input.package);
