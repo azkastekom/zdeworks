@@ -11,7 +11,8 @@ function load() {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.values;
   const values: Partial<Record<SettingKey, string>> = {};
   try {
-    for (const r of db().prepare("SELECT key, value FROM settings").all() as { key: SettingKey; value: string }[]) values[r.key] = r.value;
+    const rows = db().prepare("SELECT key, value FROM settings").all() as { key: string; value: string }[];
+    for (const r of rows) if ((SETTING_KEYS as readonly string[]).includes(r.key)) values[r.key as SettingKey] = r.value;
   } catch {
     // DB belum tersedia (mis. saat build) → pakai env/bawaan
   }
