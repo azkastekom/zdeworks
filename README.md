@@ -75,15 +75,15 @@ Logo di `public/payments/*.svg` diambil dari Wikimedia Commons (berkas logo resm
 
 ## Panel admin (`/admin`)
 
-Login dengan `ADMIN_PASSWORD`. Menu:
+Login pertama dengan `ADMIN_PASSWORD` (≥12 karakter, wajib bersama `SESSION_SECRET`). Setelah masuk, password bisa diganti di **Pengaturan → Ganti password admin** (disimpan sebagai hash scrypt di database dan menggantikan `ADMIN_PASSWORD`). Menu:
 
 | Menu | Fungsi |
 |---|---|
 | Dashboard | Pendapatan, pesanan hari ini, yang perlu diproses, promo tayang, pesan baru |
 | Pesanan | Cari/filter, detail + log pembayaran, ubah status, **ekspor CSV** |
 | Promo & Event | **Panel event kanan bawah** (gaya Shopee) & **popup promo**: gambar, tautan, teks tombol, jadwal tayang (WIB), frekuensi (per sesi/hari/sekali/selalu), halaman (semua/beranda), prioritas, statistik dilihat/klik/CTR |
-| Layanan & Harga | Ubah nama/harga paket, tambah/hapus paket, sembunyikan layanan, kembalikan ke bawaan. Harga = yang ditagihkan lewat DOKU |
+| Layanan & Harga | **Kelola semua layanan dari database**: tambah layanan baru, ubah nama/deskripsi/kategori/label/ikon/estimasi/pita sorotan/detail, atur paket & harga, urutkan (naik/turun), sembunyikan/tampilkan, hapus, kembalikan layanan bawaan ke isi aslinya. Pratinjau kartu langsung. Harga = yang ditagihkan lewat DOKU. Jumlah layanan di beranda ikut otomatis |
 | Pesan Masuk | Pesan form Hubungi Kami, tandai dibaca, balas email/WhatsApp, hapus |
 | Pengaturan | Nama usaha, NIB, alamat, email, **WhatsApp CS**, jam operasional (menimpa env `COMPANY_*`) |
 
-Data admin & gambar promo disimpan di folder data (`DATABASE_PATH`, default `./data/zde.db` + `./data/uploads/`). **Butuh server dengan penyimpanan permanen** (VPS/Docker dengan volume). Hosting serverless seperti Vercel tidak menyimpan file SQLite/unggahan secara permanen.
+Katalog di `lib/services.ts` hanya dipakai untuk mengisi database pertama kali (perubahan harga dari versi lama ikut dimigrasikan otomatis). Data admin & gambar promo disimpan di folder data (`DATABASE_PATH`, default `./data/zde.db` + `./data/uploads/`). **Butuh server dengan penyimpanan permanen** (VPS/Docker dengan volume). Hosting serverless seperti Vercel tidak menyimpan file SQLite/unggahan secara permanen.

@@ -156,7 +156,7 @@ export default function HomePage() {
       {/* LAYANAN */}
       <section id="layanan" className="scroll-mt-20 bg-brand-50/60 py-14 sm:py-20">
         <div className="container-x">
-          <SectionHead eyebrow="Layanan & Harga" title="6 layanan, harga jelas di depan" sub="Harga dalam Rupiah. Rincian lengkap tampil sebelum Anda membayar." />
+          <SectionHead eyebrow="Layanan & Harga" title={`${services.length} layanan, harga jelas di depan`} sub="Harga dalam Rupiah. Rincian lengkap tampil sebelum Anda membayar." />
           <ServiceExplorer services={services} />
           <p className="mt-6 flex items-start justify-center gap-2 text-center text-sm text-slate-500">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden /> Rincian dan total harga final tampil di halaman pemesanan sebelum pembayaran, tanpa biaya tersembunyi.

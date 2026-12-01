@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import type { ServicePackage } from "@/lib/services";
 
 /** Editor paket harga satu layanan. Dikirim sebagai JSON tersembunyi `packages`. */
-export function PackageEditor({ initial }: { initial: ServicePackage[] }) {
+export function PackageEditor({ initial, onChange }: { initial: ServicePackage[]; onChange?: (rows: ServicePackage[]) => void }) {
   const [rows, setRows] = useState(initial);
+  useEffect(() => onChange?.(rows), [rows, onChange]);
   const upd = (i: number, k: keyof ServicePackage, v: string) =>
     setRows((r) => r.map((row, j) => (j === i ? { ...row, [k]: k === "price" ? Number(v.replace(/\D/g, "")) || 0 : v } : row)));
   return (

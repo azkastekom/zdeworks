@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { db } from "./db";
 
 /** Rate limiter sederhana in-memory (per proses). Untuk multi-instance, ganti dengan Redis. */
 const buckets = new Map<string, { count: number; reset: number }>();
@@ -38,10 +39,54 @@ export function verifySession(token: string | undefined) {
   return expected.length === sig.length && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig));
 }
 
+// ===== Password admin =====
+// Password yang diganti dari /admin → Pengaturan (hash scrypt di DB) mengalahkan ADMIN_PASSWORD di env.
+const PW_KEY = "admin_password_hash";
+export const MIN_ADMIN_PASSWORD = 12;
+
+function storedHash(): string | null {
+  try {
+    return (db().prepare("SELECT value FROM settings WHERE key = ?").get(PW_KEY) as { value: string } | undefined)?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function hashPassword(pw: string) {
+  const salt = crypto.randomBytes(16);
+  const key = crypto.scryptSync(pw, salt, 32);
+  return `scrypt$${salt.toString("base64url")}$${key.toString("base64url")}`;
+}
+
+export function verifyPasswordHash(pw: string, stored: string) {
+  const [alg, salt, key] = stored.split("$");
+  if (alg !== "scrypt" || !salt || !key) return false;
+  const expected = Buffer.from(key, "base64url");
+  const actual = crypto.scryptSync(pw, Buffer.from(salt, "base64url"), expected.length);
+  return crypto.timingSafeEqual(actual, expected);
+}
+
+const envPassword = () => process.env.ADMIN_PASSWORD || "";
+
+export const adminPasswordSource = (): "admin" | "env" | "none" =>
+  storedHash() ? "admin" : envPassword().length >= MIN_ADMIN_PASSWORD ? "env" : "none";
+
 export function checkAdminPassword(input: string) {
-  const pw = process.env.ADMIN_PASSWORD || "";
-  if (pw.length < 12 || !sessionSecret()) return false;
+  if (!sessionSecret()) return false;
+  const stored = storedHash();
+  if (stored) return verifyPasswordHash(input, stored);
+  const pw = envPassword();
+  if (pw.length < MIN_ADMIN_PASSWORD) return false;
   const a = crypto.createHash("sha256").update(input).digest();
   const b = crypto.createHash("sha256").update(pw).digest();
   return crypto.timingSafeEqual(a, b);
 }
+
+export function setAdminPassword(pw: string) {
+  db()
+    .prepare("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')")
+    .run(PW_KEY, hashPassword(pw));
+}
+
+/** Kembali memakai ADMIN_PASSWORD dari environment server. */
+export const clearAdminPassword = () => db().prepare("DELETE FROM settings WHERE key = ?").run(PW_KEY);

@@ -3,6 +3,7 @@ import { site, formatWa, waLink } from "@/lib/site";
 import { getAllSettings } from "@/lib/settings";
 import { dokuConfigured, simulationEnabled } from "@/lib/doku";
 import { activeChannelGroups } from "@/lib/payment-channels";
+import { MIN_ADMIN_PASSWORD, adminPasswordSource } from "@/lib/security";
 import { Flash, PageTitle } from "@/components/admin/ui";
 
 type Props = { searchParams: Promise<{ ok?: string; error?: string }> };
@@ -52,8 +53,19 @@ export default async function AdminSettings({ searchParams }: Props) {
           <dt className="text-slate-500">URL situs</dt>
           <dd>{site.baseUrl}</dd>
           <dt className="text-slate-500">Password admin</dt>
-          <dd>Diatur lewat <code className="rounded bg-slate-100 px-1">ADMIN_PASSWORD</code> di server</dd>
+          <dd>{adminPasswordSource() === "admin" ? "Sudah diganti dari menu ini" : <>Dari <code className="rounded bg-slate-100 px-1">ADMIN_PASSWORD</code> di server</>}</dd>
         </dl>
+      </section>
+
+      <section id="password" className="card mt-6 scroll-mt-6 p-5 sm:p-6">
+        <h2 className="font-bold">Ganti password admin</h2>
+        <p className="mt-1 text-sm text-slate-500">Password baru disimpan terenkripsi (hash) di database dan menggantikan <code className="rounded bg-slate-100 px-1">ADMIN_PASSWORD</code>. Minimal {MIN_ADMIN_PASSWORD} karakter.</p>
+        <form method="post" action="/api/admin/password" className="mt-4 grid gap-4 sm:grid-cols-3">
+          <div><label htmlFor="pw-current" className="label">Password lama</label><input id="pw-current" name="current" type="password" required autoComplete="current-password" className="input" /></div>
+          <div><label htmlFor="pw-next" className="label">Password baru</label><input id="pw-next" name="next" type="password" required minLength={MIN_ADMIN_PASSWORD} autoComplete="new-password" className="input" /></div>
+          <div><label htmlFor="pw-confirm" className="label">Ulangi password baru</label><input id="pw-confirm" name="confirm" type="password" required minLength={MIN_ADMIN_PASSWORD} autoComplete="new-password" className="input" /></div>
+          <div className="sm:col-span-3"><button className="btn-secondary">Ganti password</button></div>
+        </form>
       </section>
     </div>
   );

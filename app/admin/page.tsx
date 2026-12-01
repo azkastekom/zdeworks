@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Megaphone, Inbox } from "lucide-react";
 import { isAdmin } from "./guard";
+import { adminPasswordSource } from "@/lib/security";
 import { listOrders, orderStats } from "@/lib/orders";
 import { listPromos, promoState } from "@/lib/promos";
 import { rupiah, dateTime } from "@/lib/format";
@@ -13,7 +14,7 @@ import { PageTitle, Stat } from "@/components/admin/ui";
 type Props = { searchParams: Promise<{ error?: string }> };
 
 function LoginForm({ error }: { error?: string }) {
-  const configured = (process.env.ADMIN_PASSWORD?.length ?? 0) >= 12 && !!process.env.SESSION_SECRET;
+  const configured = adminPasswordSource() !== "none" && !!process.env.SESSION_SECRET;
   return (
     <div className="grid min-h-screen place-items-center p-6">
       <form method="post" action="/api/admin/login" className="card w-full max-w-sm space-y-5 p-8">

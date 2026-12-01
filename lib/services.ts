@@ -1,4 +1,7 @@
-export type ServiceIcon = "contact" | "code" | "file" | "workflow" | "settings" | "user";
+export const SERVICE_ICONS = ["contact", "code", "file", "workflow", "settings", "user"] as const;
+export type ServiceIcon = (typeof SERVICE_ICONS)[number];
+export const SERVICE_TYPES = ["Web & API", "API", "Dokumen", "Otomasi", "Konsultasi", "Kustom"] as const;
+export const SERVICE_CATEGORIES = ["konversi", "otomasi", "konsultasi"] as const;
 
 export interface ServicePackage {
   id: string;
@@ -11,8 +14,8 @@ export interface Service {
   slug: string;
   name: string;
   short: string;
-  type: "Web & API" | "API" | "Dokumen" | "Otomasi" | "Konsultasi" | "Kustom";
-  category: "konversi" | "otomasi" | "konsultasi";
+  type: (typeof SERVICE_TYPES)[number];
+  category: (typeof SERVICE_CATEGORIES)[number];
   icon: ServiceIcon;
   estimate: string;
   description: string;
@@ -24,10 +27,13 @@ export interface Service {
   /** true = tidak bisa dibayar online, jalur konsultasi WhatsApp/form */
   contactOnly?: boolean;
   featured?: boolean;
+  /** Label pita di kartu (mis. "Hasil instan"); bila diisi kartu ditonjolkan. */
+  badge?: string;
 }
 
 /**
- * Katalog layanan BAWAAN. Harga & status aktif bisa ditimpa dari /admin → Layanan & Harga
+ * Katalog layanan BAWAAN — hanya dipakai untuk mengisi database pertama kali dan tombol
+ * "Kembalikan ke bawaan". Setelah itu semua layanan & harga diatur dari /admin → Layanan & Harga
  * (lihat lib/catalog.ts). Harga final = harga yang dikirim ke DOKU (tanpa biaya tambahan).
  */
 export const baseServices: Service[] = [
@@ -40,6 +46,7 @@ export const baseServices: Service[] = [
     icon: "contact",
     estimate: "Instan",
     featured: true,
+    badge: "Hasil instan",
     description:
       "Konversi daftar kontak berformat teks (satu kontak per baris: Nama, Nomor) menjadi file vCard (.vcf) standar yang dapat diimpor ke Android, iPhone, Google Contacts, maupun Outlook. Nomor dinormalisasi ke format internasional +62 dan baris duplikat dibuang otomatis.",
     benefits: [

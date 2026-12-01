@@ -11,7 +11,7 @@ const TYPE_LABEL: Record<Service["type"], string> = {
 export function ServiceCard({ s }: { s: Service }) {
   const price = startingPrice(s);
   const custom = !!s.contactOnly;
-  const highlight = s.slug === "convert-txt-vcf";
+  const highlight = !custom && !!s.badge;
   return (
     <article
       className={`group relative flex h-full flex-col rounded-2xl border p-5 transition duration-200 hover:-translate-y-1.5 active:-translate-y-[3px] sm:p-6 ${
@@ -23,7 +23,7 @@ export function ServiceCard({ s }: { s: Service }) {
       }`}
     >
       {highlight && (
-        <span className="absolute -top-3 right-5 rounded-full bg-accent-500 px-3 py-1 text-[11px] font-bold text-white shadow">Hasil instan</span>
+        <span className="absolute -top-3 right-5 rounded-full bg-accent-500 px-3 py-1 text-[11px] font-bold text-white shadow">{s.badge}</span>
       )}
       <div className="flex items-start justify-between">
         <span className={`grid size-12 place-items-center rounded-2xl transition duration-200 ${custom ? "bg-white/10 text-accent-500" : "bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white"}`}>

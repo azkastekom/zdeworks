@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 import fs from "node:fs";
 import path from "node:path";
+import { baseServices } from "./services";
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS customers (
@@ -80,6 +81,16 @@ CREATE TABLE IF NOT EXISTS service_overrides (
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 
+CREATE TABLE IF NOT EXISTS services (
+  slug TEXT PRIMARY KEY,
+  data_json TEXT NOT NULL,
+  is_active INTEGER NOT NULL DEFAULT 1,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_services_order ON services(sort_order);
+
 CREATE TABLE IF NOT EXISTS contact_messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   name TEXT NOT NULL,
@@ -115,4 +126,34 @@ export function resetDbForTests() {
 function migrate(d: Database.Database) {
   const cols = (t: string) => (d.prepare(`PRAGMA table_info(${t})`).all() as { name: string }[]).map((c) => c.name);
   if (!cols("contact_messages").includes("is_read")) d.exec("ALTER TABLE contact_messages ADD COLUMN is_read INTEGER NOT NULL DEFAULT 0");
+  seedServices(d);
+}
+
+/**
+ * Isi tabel `services` dari katalog bawaan saat database masih kosong (sekali saja).
+ * Perubahan lama dari tabel `service_overrides` (harga/paket/status aktif) ikut dibawa.
+ * Penanda `services_seeded` mencegah layanan yang sudah dihapus admin muncul lagi.
+ */
+function seedServices(d: Database.Database) {
+  if (d.prepare("SELECT 1 FROM settings WHERE key = 'services_seeded'").get()) return;
+  const old = new Map(
+    (d.prepare("SELECT slug, is_active, packages_json FROM service_overrides").all() as { slug: string; is_active: number; packages_json: string | null }[])
+      .map((r) => [r.slug, r]),
+  );
+  const ins = d.prepare("INSERT OR IGNORE INTO services (slug, data_json, is_active, sort_order) VALUES (?, ?, ?, ?)");
+  d.transaction(() => {
+    baseServices.forEach((s, i) => {
+      const o = old.get(s.slug);
+      let packages = s.packages;
+      if (o?.packages_json && !s.contactOnly) {
+        try {
+          const p = JSON.parse(o.packages_json);
+          if (Array.isArray(p) && p.length) packages = p;
+        } catch { /* pakai bawaan */ }
+      }
+      const { slug, ...data } = { ...s, packages };
+      ins.run(slug, JSON.stringify(data), o ? o.is_active : 1, (i + 1) * 10);
+    });
+    d.prepare("INSERT INTO settings (key, value) VALUES ('services_seeded', '1')").run();
+  })();
 }

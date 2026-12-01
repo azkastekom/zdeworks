@@ -1,33 +1,49 @@
-import { z } from "zod";
+import { NextResponse } from "next/server";
 import { back, guardAdmin } from "@/lib/admin-api";
-import { getAllServices, packageSchema, resetServiceOverride, saveServiceOverride } from "@/lib/catalog";
+import { deleteService, getAdminService, moveService, resetService, serviceInputSchema, setServiceActive, updateService } from "@/lib/catalog";
 
 export const runtime = "nodejs";
 
-export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+type Ctx = { params: Promise<{ slug: string }> };
+
+/**
+ * JSON  → simpan isi layanan dari ServiceForm.
+ * Form  → aksi cepat dari daftar: _action = toggle | up | down | reset | delete.
+ */
+export async function POST(req: Request, { params }: Ctx) {
   const denied = await guardAdmin(req);
   if (denied) return denied;
   const { slug } = await params;
-  const svc = getAllServices().find((s) => s.slug === slug);
+  const svc = getAdminService(slug);
+
+  if (req.headers.get("content-type")?.includes("application/json")) {
+    if (!svc) return NextResponse.json({ error: "Layanan tidak ditemukan." }, { status: 404 });
+    const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+    const input = serviceInputSchema.safeParse(body ?? {});
+    if (!input.success) return NextResponse.json({ error: input.error.issues[0]?.message }, { status: 400 });
+    updateService(slug, input.data, body?.isActive !== false);
+    return NextResponse.json({ ok: `${input.data.name}: tersimpan.`, slug });
+  }
+
   if (!svc) return back(req, "/admin/layanan", { error: "Layanan tidak ditemukan." });
-  const f = await req.formData();
-
-  if (f.get("_action") === "reset") {
-    resetServiceOverride(slug);
-    return back(req, `/admin/layanan#${slug}`, { ok: `${svc.name}: dikembalikan ke bawaan.` });
+  const action = String((await req.formData()).get("_action") ?? "");
+  const to = `/admin/layanan#${slug}`;
+  switch (action) {
+    case "toggle":
+      setServiceActive(slug, !svc.isActive);
+      return back(req, to, { ok: `${svc.name}: ${svc.isActive ? "disembunyikan dari situs" : "ditampilkan di situs"}.` });
+    case "up":
+    case "down":
+      moveService(slug, action);
+      return back(req, to, {});
+    case "reset":
+      if (!svc.builtin) return back(req, to, { error: "Hanya layanan bawaan yang bisa dikembalikan." });
+      resetService(slug);
+      return back(req, to, { ok: `${svc.name}: dikembalikan ke isi & harga bawaan.` });
+    case "delete":
+      deleteService(slug);
+      return back(req, "/admin/layanan", { ok: `${svc.name}: dihapus.` });
+    default:
+      return back(req, to, { error: "Aksi tidak dikenal." });
   }
-
-  const isActive = f.get("is_active") === "on";
-  let packages = null;
-  if (!svc.contactOnly) {
-    let raw: unknown;
-    try { raw = JSON.parse(String(f.get("packages") ?? "[]")); } catch { raw = null; }
-    const parsed = z.array(packageSchema).min(1, "Minimal 1 paket").max(10).safeParse(raw);
-    if (!parsed.success) return back(req, `/admin/layanan#${slug}`, { error: `${svc.name}: ${parsed.error.issues[0]?.message}` });
-    const ids = parsed.data.map((p) => p.id);
-    if (new Set(ids).size !== ids.length) return back(req, `/admin/layanan#${slug}`, { error: `${svc.name}: ID paket tidak boleh sama.` });
-    packages = parsed.data;
-  }
-  saveServiceOverride(slug, isActive, packages);
-  return back(req, `/admin/layanan#${slug}`, { ok: `${svc.name}: tersimpan.` });
 }
