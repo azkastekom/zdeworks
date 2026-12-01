@@ -149,7 +149,7 @@ export function PromoForm({ action, initial, isEdit }: { action: string; initial
                 <div className="mt-6 h-24 rounded-2xl bg-slate-100" />
               </div>
               <div className="absolute right-5 bottom-20"><FloatingPanel p={pub} preview /></div>
-              <span className="absolute right-5 bottom-5 grid size-12 place-items-center rounded-full bg-[#25D366] text-xs font-bold text-white" aria-hidden>WA</span>
+              <span className="absolute right-5 bottom-5 grid size-12 place-items-center rounded-full bg-[#25D366] text-xs font-semibold text-white" aria-hidden>WA</span>
             </>
           )}
         </div>

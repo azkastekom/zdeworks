@@ -6,7 +6,7 @@ export default async function ProfilePage() {
   const u = await requireUser("/akun/profil");
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">Profil</h1>
+      <h1 className="text-2xl font-semibold">Profil</h1>
       <ProfileForm name={u.name} email={u.email} phone={u.phone ? `0${u.phone.replace(/^62/, "")}` : ""} />
       <PasswordForm hasPassword={!!u.password_hash} />
       <form method="post" action="/api/auth/logout">

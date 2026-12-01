@@ -77,17 +77,17 @@ export function PromoLayer({ promos }: { promos: PublicPromo[] }) {
 export function FloatingPanel({ p, onClose, preview = false }: { p: PublicPromo; onClose?: () => void; preview?: boolean }) {
   const body = (
     <>
-      <span className="relative block size-[84px] overflow-hidden rounded-full bg-gradient-to-br from-brand-600 to-navy-900 shadow-[0_12px_30px_-8px_rgb(11_46_107/0.55)] ring-4 ring-white sm:size-24">
+      <span className="relative block size-[84px] overflow-hidden rounded-full bg-navy-900 ring-4 ring-white sm:size-24">
         {p.image ? (
           <img src={p.image} alt={p.title} className="size-full object-cover" />
         ) : (
-          <span className="grid size-full place-items-center p-2 text-center text-[11px] leading-tight font-bold text-white">
+          <span className="grid size-full place-items-center p-2 text-center text-[11px] leading-tight font-semibold text-white">
             <Gift className="mb-0.5 size-5 text-accent-500" aria-hidden />{p.title}
           </span>
         )}
       </span>
       {(p.cta_label || p.href) && (
-        <span className="relative -mt-3 rounded-md bg-accent-500 px-2 py-0.5 text-[10px] font-extrabold tracking-wide whitespace-nowrap text-white uppercase shadow-md">
+        <span className="relative -mt-3 rounded-md bg-accent-500 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-navy-950 shadow-soft">
           {p.cta_label || "Cek di sini"}
         </span>
       )}
@@ -95,13 +95,13 @@ export function FloatingPanel({ p, onClose, preview = false }: { p: PublicPromo;
   );
   return (
     <div
-      className={`${preview ? "relative" : "fixed right-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 sm:right-4 sm:bottom-[96px]"} flex flex-col items-center animate-[promo-in_420ms_cubic-bezier(.2,.9,.3,1.3)]`}
+      className={`${preview ? "relative" : "fixed right-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 sm:right-4 sm:bottom-[96px]"} flex flex-col items-center animate-[promo-in_300ms_var(--ease-out)]`}
       role="complementary"
       aria-label={`Promo: ${p.title}`}
     >
-      <div className="flex animate-[float_4s_ease-in-out_infinite] flex-col items-center">
+      <div className="flex flex-col items-center">
         {p.href && !preview ? (
-          <a href={p.href} className="flex flex-col items-center transition duration-200 hover:scale-105 active:scale-95" aria-label={p.title}>{body}</a>
+          <a href={p.href} className="flex flex-col items-center transition-transform duration-150 active:scale-[0.97]" aria-label={p.title}>{body}</a>
         ) : (
           <div className="flex flex-col items-center">{body}</div>
         )}
@@ -134,7 +134,7 @@ export function PromoPopup({ p, onClose, preview = false }: { p: PublicPromo; on
       role="dialog"
       aria-modal={!preview}
       aria-labelledby={`promo-title-${p.id}`}
-      className="relative w-full max-w-sm animate-[promo-in_420ms_cubic-bezier(.2,.9,.3,1.2)] overflow-hidden rounded-3xl bg-white shadow-2xl"
+      className="relative w-full max-w-sm animate-[promo-in_300ms_var(--ease-out)] overflow-hidden rounded-2xl bg-white shadow-2xl"
       onClick={(e) => e.stopPropagation()}
     >
       <button
@@ -149,11 +149,11 @@ export function PromoPopup({ p, onClose, preview = false }: { p: PublicPromo; on
       {p.image ? (
         <img src={p.image} alt="" className="max-h-[52vh] w-full object-cover" />
       ) : (
-        <div className="grid h-40 place-items-center bg-gradient-to-br from-navy-900 to-brand-600"><Gift className="size-14 text-accent-500" aria-hidden /></div>
+        <div className="grid h-40 place-items-center bg-navy-900"><Gift className="size-14 text-accent-500" aria-hidden /></div>
       )}
       <div className="p-5 text-center sm:p-6">
-        <h2 id={`promo-title-${p.id}`} className="text-xl font-bold">{p.title}</h2>
-        {p.subtitle && <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.subtitle}</p>}
+        <h2 id={`promo-title-${p.id}`} className="text-xl font-semibold">{p.title}</h2>
+        {p.subtitle && <p className="mt-2 text-sm leading-relaxed text-ink-600">{p.subtitle}</p>}
         {p.href ? (
           <a href={preview ? undefined : p.href} className="btn-primary mt-5 min-h-12 w-full rounded-2xl">
             {p.cta_label || "Lihat Promo"} <ArrowRight className="size-4" aria-hidden />

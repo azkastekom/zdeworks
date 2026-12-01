@@ -37,7 +37,7 @@ export const passwordSchema = z.string().min(MIN_USER_PASSWORD, `Password minima
 export const registerSchema = z.object({
   name: z.string().trim().min(2, "Nama minimal 2 huruf").max(100),
   email: z.string().trim().toLowerCase().email("Email tidak valid").max(150),
-  phone: phoneSchema,
+  phone: z.union([z.literal(""), phoneSchema]).optional(),
   password: passwordSchema,
 });
 

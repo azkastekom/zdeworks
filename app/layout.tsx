@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-poppins", display: "swap" });
+// Instrument Sans: hangat tapi tertib untuk antarmuka & judul; JetBrains Mono untuk angka, harga, dan kode order.
+const sans = Instrument_Sans({ subsets: ["latin"], variable: "--font-sans-family", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono-family", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.baseUrl),
@@ -25,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#0B2E6B", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="id" className={`${sans.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col">{children}</body>
     </html>
   );

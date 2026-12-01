@@ -37,7 +37,7 @@ export default async function AdminServices({ searchParams }: Props) {
               <div className="flex flex-wrap items-center gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600"><ServiceIcon kind={s.icon} className="size-5" /></span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="font-bold">
+                  <h2 className="font-semibold">
                     <Link href={`/admin/layanan/${s.slug}`} className="hover:text-brand-600">{s.name}</Link>
                     {!s.isActive && <span className="ml-2 rounded-full bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600">Disembunyikan</span>}
                     {s.badge && <span className="ml-2 rounded-full bg-accent-100 px-2 py-0.5 text-xs font-semibold text-accent-600">{s.badge}</span>}
