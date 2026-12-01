@@ -3,7 +3,7 @@ export function PageTitle({ title, sub, action }: { title: string; sub?: string;
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-semibold">{title}</h1>
+        <h1 className="text-2xl font-bold">{title}</h1>
         {sub && <p className="mt-1 text-sm text-slate-500">{sub}</p>}
       </div>
       {action}
@@ -24,7 +24,7 @@ export function Stat({ label, value, hint }: { label: string; value: React.React
   return (
     <div className="card p-5">
       <p className="text-xs text-slate-500">{label}</p>
-      <p className="mt-1 font-display text-2xl font-semibold text-navy-900">{value}</p>
+      <p className="mt-1 font-display text-2xl font-bold text-navy-900">{value}</p>
       {hint && <p className="mt-1 text-xs text-slate-400">{hint}</p>}
     </div>
   );

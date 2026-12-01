@@ -8,8 +8,8 @@ export default async function AccountOrders() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold">Transaksi</h1>
-        <p className="mt-1 text-sm text-ink-500">Semua pesanan dari akun ini. Klik untuk melihat status & detail pembayaran.</p>
+        <h1 className="text-2xl font-bold">Transaksi</h1>
+        <p className="mt-1 text-sm text-slate-500">Semua pesanan dari akun ini. Klik untuk melihat status & detail pembayaran.</p>
       </div>
       <OrderTable orders={orders} />
     </div>

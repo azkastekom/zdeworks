@@ -6,7 +6,7 @@ export function PaymentLogo({ ch, size = "md" }: { ch: Channel; size?: "sm" | "m
   const box = size === "sm" ? "h-10 px-1.5" : "h-14 px-2.5 sm:h-16";
   const img = size === "sm" ? "max-h-5" : "max-h-7 sm:max-h-8";
   return (
-    <span title={ch.name} className={`grid min-w-0 ${box} place-items-center overflow-hidden rounded-xl border border-ink-900/8 bg-white transition-colors duration-150 hover:border-brand-100 hover:shadow-soft`}>
+    <span title={ch.name} className={`grid min-w-0 ${box} place-items-center overflow-hidden rounded-xl border border-slate-100 bg-white transition duration-200 hover:-translate-y-0.5 hover:border-brand-100 hover:shadow-soft`}>
       <img src={ch.logo} alt={ch.name} loading="lazy" decoding="async" className={`${img} h-auto w-auto max-w-[88%] object-contain`} />
     </span>
   );

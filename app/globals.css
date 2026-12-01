@@ -1,74 +1,83 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand ZDE (logo): navy + oranye. Netral "ink" sedikit kebiruan: dunia meja administrasi & data. */
   --color-navy-950: #061a40;
   --color-navy-900: #0b2e6b;
   --color-navy-800: #12398a;
   --color-brand-600: #1e5fd8;
   --color-brand-500: #2f74ef;
-  --color-brand-100: #e3ebf8;
-  --color-brand-50: #f5f7fa;
-  /* Oranye brand = aksen. Teks di atasnya navy-950 (kontras ±7:1). Oranye sebagai teks pakai accent-700. */
-  --color-accent-700: #a8550a;
-  --color-accent-600: #e8850f;
+  --color-brand-100: #dbe8fd;
+  --color-brand-50: #f3f7fd;
+  --color-accent-600: #e07f0b;
   --color-accent-500: #f7931e;
-  --color-accent-100: #fdf1e2;
-  --color-ink-900: #111827;
-  --color-ink-600: #4b5565;
-  --color-ink-500: #6b7487;
-  --font-sans: var(--font-sans-family), system-ui, sans-serif;
-  --font-display: var(--font-sans-family), system-ui, sans-serif;
-  --font-mono: var(--font-mono-family), ui-monospace, monospace;
-  --shadow-soft: 0 1px 2px rgb(17 24 39 / 0.05);
-  --shadow-lift: 0 8px 24px rgb(17 24 39 / 0.06);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-accent-100: #fff0dc;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Poppins", "Inter Variable", system-ui, sans-serif;
+  --shadow-soft: 0 10px 30px -12px rgb(11 46 107 / 0.18);
+  --shadow-lift: 0 24px 50px -20px rgb(11 46 107 / 0.35);
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-marquee: marquee 40s linear infinite;
 }
 
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
 @keyframes promo-in {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: scale(.6) translateY(16px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
 
 @layer base {
 html { scroll-behavior: smooth; }
-body { @apply bg-white text-ink-600 antialiased; -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
+body { @apply bg-white text-slate-700 antialiased; -webkit-tap-highlight-color: transparent; }
 html { scroll-padding-top: 80px; }
-h1, h2, h3, h4 { font-family: var(--font-display); @apply font-semibold text-ink-900; }
+h1, h2, h3, h4 { font-family: var(--font-display); @apply text-navy-900; }
 
-::selection { @apply bg-accent-100 text-ink-900; }
+::selection { @apply bg-accent-500 text-white; }
 
 :focus-visible { outline: 3px solid var(--color-accent-500); outline-offset: 2px; border-radius: 6px; }
 }
 
-/* Tanpa animasi masuk per section: konten langsung tampil. Satu-satunya entrance ada di hero (.enter). */
-.reveal { opacity: 1; }
-.enter { animation: enter 400ms var(--ease-out) both; }
-@keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 560ms ease, transform 560ms cubic-bezier(.2,.7,.2,1); }
+.reveal.is-visible { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .enter { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
 }
 
 @utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 text-sm font-medium transition-[background-color,border-color,color,transform] duration-150 ease-(--ease-out) active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60; }
-@utility btn-primary { @apply btn bg-accent-500 text-navy-950 hover:bg-accent-600; }
-@utility btn-secondary { @apply btn bg-navy-900 text-white hover:bg-navy-800; }
-@utility btn-ghost { @apply btn border border-ink-900/10 bg-white text-ink-900 hover:border-ink-900/20 hover:bg-brand-50; }
-@utility card { @apply rounded-2xl border border-ink-900/8 bg-white; }
-@utility eyebrow { @apply inline-flex items-center gap-2 text-sm font-medium text-ink-500; }
-@utility section-title { @apply text-[1.75rem] leading-tight font-semibold text-ink-900 sm:text-4xl sm:tracking-[-0.01em]; }
-@utility input { @apply w-full rounded-[10px] border border-ink-900/12 bg-white px-4 py-3 text-base text-ink-900 transition-colors duration-150 placeholder:text-ink-500 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 focus:outline-none sm:text-sm; }
-@utility label { @apply mb-1.5 block text-sm font-medium text-ink-900; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60; }
+@utility btn-primary { @apply btn bg-accent-500 text-white shadow-[0_10px_24px_-10px_rgb(247_147_30/0.9)] hover:-translate-y-0.5 hover:bg-accent-600; }
+@utility btn-secondary { @apply btn bg-brand-600 text-white shadow-[0_10px_24px_-10px_rgb(30_95_216/0.9)] hover:-translate-y-0.5 hover:bg-navy-800; }
+@utility btn-ghost { @apply btn border border-brand-100 bg-white text-navy-900 hover:border-brand-600 hover:text-brand-600; }
+@utility card { @apply rounded-2xl border border-slate-100 bg-white shadow-soft; }
+@utility eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-brand-100/70 px-3 py-1 text-xs font-semibold tracking-wide text-brand-600 uppercase; }
+@utility section-title { @apply text-3xl font-bold tracking-tight sm:text-4xl; }
+@utility input { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base sm:text-sm text-slate-800 placeholder:text-slate-400 transition focus:border-brand-600 focus:ring-4 focus:ring-brand-100 focus:outline-none; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-navy-900; }
 @utility prose-legal {
   @apply max-w-none text-slate-600 leading-relaxed;
-  & h2 { @apply mt-10 mb-3 text-xl font-semibold; }
+  & h2 { @apply mt-10 mb-3 text-xl font-bold; }
   & h3 { @apply mt-6 mb-2 text-lg font-semibold; }
   & p { @apply mb-3; }
   & ul { @apply mb-4 list-disc space-y-1.5 pl-6; }

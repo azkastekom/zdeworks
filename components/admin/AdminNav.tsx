@@ -32,7 +32,7 @@ export function AdminNav({ unread }: { unread: number }) {
           >
             <it.icon className="size-5" aria-hidden />
             <span className="flex-1">{it.label}</span>
-            {it.badgeKey && unread > 0 && <span className="rounded-full bg-accent-500 px-2 py-0.5 text-xs font-semibold text-white">{unread}</span>}
+            {it.badgeKey && unread > 0 && <span className="rounded-full bg-accent-500 px-2 py-0.5 text-xs font-bold text-white">{unread}</span>}
           </Link>
         </li>
       ))}
@@ -56,7 +56,7 @@ export function AdminNav({ unread }: { unread: number }) {
     <>
       {/* mobile top bar */}
       <div className="sticky top-0 z-40 flex h-14 items-center justify-between bg-navy-900 px-4 text-white lg:hidden">
-        <span className="font-display font-semibold">ZDE Admin</span>
+        <span className="font-display font-bold">ZDE Admin</span>
         <button type="button" onClick={() => setOpen((v) => !v)} aria-label="Menu admin" aria-expanded={open} className="grid size-10 place-items-center rounded-lg hover:bg-white/10">
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>

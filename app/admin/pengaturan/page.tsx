@@ -44,7 +44,7 @@ export default async function AdminSettings({ searchParams }: Props) {
       </form>
 
       <section className="card mt-6 p-5 sm:p-6">
-        <h2 className="font-semibold">Sistem (diatur lewat environment server)</h2>
+        <h2 className="font-bold">Sistem (diatur lewat environment server)</h2>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-[200px_1fr]">
           <dt className="text-slate-500">Payment gateway</dt>
           <dd>{dokuConfigured() ? `DOKU ${process.env.DOKU_ENV || "sandbox"} — terhubung` : simulationEnabled() ? "Mode simulasi (DOKU belum diisi)" : "DOKU belum dikonfigurasi"}</dd>
@@ -58,7 +58,7 @@ export default async function AdminSettings({ searchParams }: Props) {
       </section>
 
       <section id="password" className="card mt-6 scroll-mt-6 p-5 sm:p-6">
-        <h2 className="font-semibold">Ganti password admin</h2>
+        <h2 className="font-bold">Ganti password admin</h2>
         <p className="mt-1 text-sm text-slate-500">Password baru disimpan terenkripsi (hash) di database dan menggantikan <code className="rounded bg-slate-100 px-1">ADMIN_PASSWORD</code>. Minimal {MIN_ADMIN_PASSWORD} karakter.</p>
         <form method="post" action="/api/admin/password" className="mt-4 grid gap-4 sm:grid-cols-3">
           <div><label htmlFor="pw-current" className="label">Password lama</label><input id="pw-current" name="current" type="password" required autoComplete="current-password" className="input" /></div>

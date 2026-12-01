@@ -97,14 +97,3 @@ Login pertama dengan `ADMIN_PASSWORD` (≥12 karakter, wajib bersama `SESSION_SE
 | Pengaturan | Nama usaha, NIB, alamat, email, **WhatsApp CS**, jam operasional (menimpa env `COMPANY_*`) |
 
 Katalog di `lib/services.ts` hanya dipakai untuk mengisi database pertama kali (perubahan harga dari versi lama ikut dimigrasikan otomatis). Data admin & gambar promo disimpan di folder data (`DATABASE_PATH`, default `./data/zde.db` + `./data/uploads/`). **Butuh server dengan penyimpanan permanen** (VPS/Docker dengan volume). Hosting serverless seperti Vercel tidak menyimpan file SQLite/unggahan secara permanen.
-
-## Arah desain
-
-Tampilan dirapikan mengikuti panduan [unslop](https://github.com/heydamir/unslop) oleh Damir Sokolovsky (CC BY 4.0) agar tidak terlihat seperti template buatan AI.
-
-- **Produk:** jasa konversi data, dokumen, dan otomasi administrasi untuk perorangan & UMKM, dibayar online lewat DOKU.
-- **Karakter:** tertib, lugas, sedikit hangat.
-- **Dunia:** meja administrasi — daftar kontak, berkas, spreadsheet.
-- **Momen:** pratinjau hasil nyata di hero (baris TXT berantakan → kontak VCF rapi) dan kartu harga.
-- **Ciri khas:** angka, nama file, dan kode dalam huruf mono (JetBrains Mono).
-- Aturan: netral "ink" + satu aksen oranye brand (teks navy di atasnya), Instrument Sans 400–600, label huruf kecil biasa, tanpa gradien/glow/blob, tanpa animasi melayang atau berulang, satu animasi masuk di hero.

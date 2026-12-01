@@ -30,7 +30,7 @@ function PasswordInput({ id, name, autoComplete, minLength }: { id: string; name
   return (
     <div className="relative">
       <input id={id} name={name} type={show ? "text" : "password"} required minLength={minLength} maxLength={200} autoComplete={autoComplete} className="input pr-12" />
-      <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Sembunyikan password" : "Tampilkan password"} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-ink-500 hover:text-navy-900">
+      <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Sembunyikan password" : "Tampilkan password"} className="absolute inset-y-0 right-0 grid w-12 place-items-center text-slate-400 hover:text-navy-900">
         {show ? <EyeOff className="size-4" aria-hidden /> : <Eye className="size-4" aria-hidden />}
       </button>
     </div>
@@ -73,8 +73,8 @@ export function AuthForm({
     return (
       <div className="space-y-4 text-center">
         <MailCheck className="mx-auto size-12 text-emerald-500" aria-hidden />
-        <p className="text-sm text-ink-600">Jika email tersebut terdaftar, tautan untuk mengatur ulang password sudah kami kirim. Cek kotak masuk & folder spam (berlaku 60 menit).</p>
-        <Link href="/masuk" className="btn-ghost w-full">Kembali ke halaman masuk</Link>
+        <p className="text-sm text-slate-600">Jika email tersebut terdaftar, tautan untuk mengatur ulang password sudah kami kirim. Cek kotak masuk & folder spam (berlaku 60 menit).</p>
+        <Link href="/masuk" className="btn-ghost w-full">Kembali ke Masuk</Link>
       </div>
     );
 
@@ -87,12 +87,12 @@ export function AuthForm({
           <a
             href={`/api/auth/google${q}`}
             onClick={(e) => { if (!google) { e.preventDefault(); setError("Masuk dengan Google sedang disiapkan. Untuk sementara gunakan email di bawah."); } }}
-            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-[10px] border border-ink-900/12 bg-white text-[15px] font-medium text-ink-900 transition-colors duration-150 hover:border-ink-900/24 hover:bg-brand-50"
+            className="flex min-h-12 w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-navy-900 transition hover:border-brand-600 hover:bg-brand-50"
           >
             <GoogleIcon /> {mode === "register" ? "Daftar dengan Google" : "Lanjutkan dengan Google"}
           </a>
-          {mode === "register" && <p className="-mt-2 text-center text-xs text-ink-500">Satu klik. Nama dan email terisi otomatis dari akun Google Anda</p>}
-          <div className="flex items-center gap-3 text-xs text-ink-500"><span className="h-px flex-1 bg-ink-900/8" />{mode === "register" ? "atau daftar dengan email" : "atau"}<span className="h-px flex-1 bg-ink-900/8" /></div>
+          {mode === "register" && <p className="-mt-2 text-center text-xs text-slate-500">Satu klik. Nama dan email terisi otomatis dari akun Google Anda</p>}
+          <div className="flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" />{mode === "register" ? "atau daftar dengan email" : "atau"}<span className="h-px flex-1 bg-slate-200" /></div>
         </>
       )}
 
@@ -116,7 +116,7 @@ export function AuthForm({
             <div>
               <label htmlFor="password" className="label">{mode === "reset" ? "Password baru" : "Password"}</label>
               <PasswordInput id="password" name="password" autoComplete={mode === "login" ? "current-password" : "new-password"} minLength={mode === "login" ? undefined : 8} />
-              {mode !== "login" && <p className="mt-1 text-xs text-ink-500">Minimal 8 karakter</p>}
+              {mode !== "login" && <p className="mt-1 text-xs text-slate-400">Minimal 8 karakter</p>}
             </div>
           )}
           {mode === "reset" && (
@@ -128,8 +128,8 @@ export function AuthForm({
           {mode === "register" && (
             <>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-              <p className="text-xs leading-relaxed text-ink-500">
-                Dengan mendaftar, Anda menyetujui <Link href="/syarat-ketentuan" target="_blank" className="font-medium text-navy-900 underline-offset-2 hover:underline">Syarat &amp; Ketentuan</Link> dan <Link href="/kebijakan-privasi" target="_blank" className="font-medium text-navy-900 underline-offset-2 hover:underline">Kebijakan Privasi</Link>
+              <p className="text-xs leading-relaxed text-slate-600">
+                Dengan mendaftar, Anda menyetujui <Link href="/syarat-ketentuan" target="_blank" className="font-semibold text-brand-600">Syarat &amp; Ketentuan</Link> dan <Link href="/kebijakan-privasi" target="_blank" className="font-semibold text-brand-600">Kebijakan Privasi</Link>
               </p>
             </>
           )}
@@ -140,20 +140,20 @@ export function AuthForm({
             </>
           )}
           {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
-          <button type="submit" disabled={loading} className="btn-secondary min-h-12 w-full">
+          <button type="submit" disabled={loading} className="btn-secondary w-full py-3.5">
             {loading && <Loader2 className="size-4 animate-spin" aria-hidden />} {submitLabel}
           </button>
         </form>
       )}
 
-      {mode === "login" && <p className="text-center"><Link href="/lupa-password" className="text-sm font-semibold text-navy-900">Lupa password?</Link></p>}
-      <p className="border-t border-ink-900/8 pt-5 text-center text-sm text-ink-500">
+      {mode === "login" && <p className="text-center"><Link href="/lupa-password" className="text-sm font-semibold text-brand-600">Lupa password?</Link></p>}
+      <p className="border-t border-slate-100 pt-5 text-center text-sm text-slate-500">
         {mode === "login" ? (
-          <>Belum punya akun? <Link href={`/daftar${q}`} className="font-semibold text-navy-900">Daftar gratis</Link></>
+          <>Belum punya akun? <Link href={`/daftar${q}`} className="font-semibold text-brand-600">Daftar gratis</Link></>
         ) : mode === "register" ? (
-          <>Sudah punya akun? <Link href={`/masuk${q}`} className="font-semibold text-navy-900">Masuk</Link></>
+          <>Sudah punya akun? <Link href={`/masuk${q}`} className="font-semibold text-brand-600">Masuk</Link></>
         ) : (
-          <Link href="/masuk" className="font-semibold text-navy-900">Kembali ke halaman masuk</Link>
+          <Link href="/masuk" className="font-semibold text-brand-600">Kembali ke Masuk</Link>
         )}
       </p>
     </div>

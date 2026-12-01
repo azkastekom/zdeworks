@@ -26,26 +26,26 @@ export function VcfPlayground() {
       <div className="card flex flex-col p-5">
         <label htmlFor="vcf-input" className="label">Tempel data kontak (TXT)</label>
         <textarea id="vcf-input" className="input min-h-56 flex-1 font-mono text-xs leading-relaxed" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
-        <div className="mt-4 grid grid-cols-3 divide-x divide-ink-900/8 rounded-[10px] border border-ink-900/8 text-xs text-ink-500">
-          <div className="p-3"><p className="text-xl font-semibold text-ink-900">{result.contacts.length}</p>valid</div>
-          <div className="p-3"><p className="text-xl font-semibold text-ink-900">{result.duplicates}</p>duplikat dibuang</div>
-          <div className="p-3"><p className="text-xl font-semibold text-ink-900">{result.invalid.length}</p>tidak valid</div>
+        <div className="mt-4 grid grid-cols-3 gap-3 text-center text-xs">
+          <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700"><p className="font-display text-xl font-bold">{result.contacts.length}</p>valid</div>
+          <div className="rounded-xl bg-amber-50 p-3 text-amber-700"><p className="font-display text-xl font-bold">{result.duplicates}</p>duplikat dibuang</div>
+          <div className="rounded-xl bg-rose-50 p-3 text-rose-700"><p className="font-display text-xl font-bold">{result.invalid.length}</p>tidak valid</div>
         </div>
       </div>
       <div className="card flex flex-col overflow-hidden">
         <div className="flex items-center justify-between bg-navy-900 px-5 py-3 text-xs text-white/80">
-          <span className="flex items-center gap-2"><span className="font-mono">kontak.vcf — pratinjau</span></span>
+          <span className="flex items-center gap-2"><span className="size-2.5 rounded-full bg-rose-400" /><span className="size-2.5 rounded-full bg-amber-400" /><span className="size-2.5 rounded-full bg-emerald-400" /> <span className="ml-2 font-mono">kontak.vcf — pratinjau</span></span>
           <button type="button" className="flex items-center gap-1 hover:text-white" onClick={() => { navigator.clipboard?.writeText(preview); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>
             <Copy className="size-3.5" aria-hidden /> {copied ? "Tersalin" : "Salin"}
           </button>
         </div>
         <pre className="max-h-72 flex-1 overflow-auto bg-navy-950 p-5 font-mono text-[11px] leading-relaxed text-brand-100" aria-live="polite">{preview || "// belum ada kontak valid"}</pre>
         <div className="space-y-3 p-5">
-          <p className="flex items-start gap-2 text-xs text-ink-500">
+          <p className="flex items-start gap-2 text-xs text-slate-500">
             {result.contacts.length > PREVIEW_LIMIT ? <CircleAlert className="size-4 shrink-0 text-amber-500" /> : <CircleCheck className="size-4 shrink-0 text-emerald-500" />}
             Pratinjau menampilkan maks. {PREVIEW_LIMIT} kontak & diproses di browser Anda (tidak dikirim ke server). Pesan layanan untuk file .vcf lengkap.
           </p>
-          <Link href="/pesan/convert-txt-vcf" className="btn-primary w-full">Pesan konversi lengkap <ArrowRight className="size-4" aria-hidden /></Link>
+          <Link href="/pesan/convert-txt-vcf" className="btn-primary w-full">Pesan Konversi Lengkap <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
       </div>
     </div>

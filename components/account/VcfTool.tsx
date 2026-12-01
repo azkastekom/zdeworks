@@ -48,16 +48,16 @@ export function VcfTool({ remaining }: { remaining: number }) {
           <FileUp className="size-4" aria-hidden /> Pilih file .txt / .csv
           <input type="file" accept=".txt,.csv,text/plain,text/csv" className="sr-only" onChange={(e) => onFile(e.target.files?.[0])} />
         </label>
-        <p className="text-sm text-ink-500">Sisa kuota: <b className="text-navy-900">{left.toLocaleString("id-ID")}</b> kontak</p>
+        <p className="text-sm text-slate-500">Sisa kuota: <b className="text-navy-900">{left.toLocaleString("id-ID")}</b> kontak</p>
       </div>
       <div>
         <label htmlFor="vcf-text" className="label">Atau tempel data kontak (Nama, Nomor — satu per baris)</label>
         <textarea id="vcf-text" value={text} onChange={(e) => { setText(e.target.value); setDone(null); }} rows={10} spellCheck={false} className="input font-mono text-xs" placeholder={"Budi Santoso, 081234567890\nSiti Aminah; +62 812-9876-5432"} />
       </div>
-      <div className="grid grid-cols-3 divide-x divide-ink-900/8 rounded-[10px] border border-ink-900/8 text-xs text-ink-500">
-        <div className="p-3"><p className="text-xl font-semibold text-ink-900">{need}</p>kontak valid</div>
-        <div className="p-3"><p className="text-xl font-semibold text-ink-900">{preview.duplicates}</p>duplikat</div>
-        <div className="p-3"><p className="text-xl font-semibold text-ink-900">{preview.invalid.length}</p>tidak valid</div>
+      <div className="grid grid-cols-3 gap-3 text-center text-xs">
+        <div className="rounded-xl bg-emerald-50 p-3 text-emerald-700"><p className="font-display text-xl font-bold">{need}</p>kontak valid</div>
+        <div className="rounded-xl bg-amber-50 p-3 text-amber-700"><p className="font-display text-xl font-bold">{preview.duplicates}</p>duplikat</div>
+        <div className="rounded-xl bg-rose-50 p-3 text-rose-700"><p className="font-display text-xl font-bold">{preview.invalid.length}</p>tidak valid</div>
       </div>
       {need > left && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-800">Kuota kurang {(need - left).toLocaleString("id-ID")} kontak. <a href="/pesan/convert-txt-vcf" className="font-semibold underline">Tambah kuota</a></p>}
       {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}

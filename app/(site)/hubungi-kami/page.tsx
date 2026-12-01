@@ -22,14 +22,14 @@ export default function ContactPage() {
             {items.map((i) => {
               const inner = (
                 <>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-navy-900 transition group-hover:bg-brand-600 group-hover:text-white"><i.icon className="size-5" aria-hidden /></span>
-                  <span><span className="block text-xs text-ink-500">{i.label}</span><span className="font-semibold text-navy-900">{i.value}</span></span>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white"><i.icon className="size-5" aria-hidden /></span>
+                  <span><span className="block text-xs text-slate-500">{i.label}</span><span className="font-semibold text-navy-900">{i.value}</span></span>
                 </>
               );
               return (
                 <li key={i.label}>
                   {i.href ? (
-                    <a href={i.href} target={i.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group card flex items-center gap-4 p-5 transition">{inner}</a>
+                    <a href={i.href} target={i.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="group card flex items-center gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lift">{inner}</a>
                   ) : <div className="group card flex items-center gap-4 p-5">{inner}</div>}
                 </li>
               );

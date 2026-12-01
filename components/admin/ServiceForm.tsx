@@ -73,7 +73,7 @@ export function ServiceForm({ initial, isEdit }: { initial: ServiceFormValue; is
     <form onSubmit={submit} className="grid gap-6 lg:grid-cols-[1fr_340px]">
       <div className="space-y-6">
         <section className="card space-y-4 p-5 sm:p-6">
-          <h2 className="font-semibold">Info utama</h2>
+          <h2 className="font-bold">Info utama</h2>
           <div>
             <label htmlFor="name" className="label">Nama layanan</label>
             <input id="name" required maxLength={90} value={v.name} className="input" placeholder="mis. Desain Logo UMKM"
@@ -133,7 +133,7 @@ export function ServiceForm({ initial, isEdit }: { initial: ServiceFormValue; is
         </section>
 
         <section className="card space-y-4 p-5 sm:p-6">
-          <h2 className="font-semibold">Harga & paket</h2>
+          <h2 className="font-bold">Harga & paket</h2>
           <label className="flex items-center gap-2 text-sm font-medium">
             <input type="checkbox" checked={!!v.contactOnly} onChange={(e) => set("contactOnly", e.target.checked)} className="size-5 accent-brand-600" />
             Tanpa pembayaran online (harga &quot;Sesuai kebutuhan&quot;, tombol Konsultasi)
@@ -157,7 +157,7 @@ export function ServiceForm({ initial, isEdit }: { initial: ServiceFormValue; is
         </section>
 
         <section className="card space-y-4 p-5 sm:p-6">
-          <h2 className="font-semibold">Detail (halaman layanan)</h2>
+          <h2 className="font-bold">Detail (halaman layanan)</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="input" className="label">Yang perlu disiapkan pelanggan</label>
@@ -188,7 +188,7 @@ export function ServiceForm({ initial, isEdit }: { initial: ServiceFormValue; is
           <button disabled={busy} className="btn-primary w-full">{busy ? "Menyimpan…" : isEdit ? "Simpan perubahan" : "Tambah layanan"}</button>
         </div>
         <div>
-          <p className="mb-2 text-sm font-medium text-slate-500">Pratinjau kartu</p>
+          <p className="mb-2 text-xs font-semibold tracking-wider text-slate-500 uppercase">Pratinjau kartu</p>
           <div className="pointer-events-none mt-4">
             <ServiceCard s={preview} />
           </div>

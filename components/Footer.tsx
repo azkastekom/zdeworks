@@ -20,6 +20,7 @@ const POLICIES = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-navy-900 text-white/80">
+      <div className="pointer-events-none absolute -top-40 -right-40 size-[480px] rounded-full bg-brand-600/20 blur-3xl" aria-hidden />
       <div className="container-x relative grid py-10 md:grid-cols-2 md:gap-10 md:py-16 lg:grid-cols-[1.2fr_1fr_1fr_1.4fr]">
         <div className="mb-6 md:mb-0">
           <Logo variant="footer" />
@@ -35,7 +36,7 @@ export function Footer() {
           <ul className="mt-4 flex flex-wrap gap-2 md:mt-5">
             {POLICIES.map((p) => (
               <li key={p.href}>
-                <Link href={p.href} className="flex min-h-11 items-center rounded-[10px] border border-white/15 px-4 text-sm text-white transition-colors duration-150 hover:border-white/30 hover:bg-white/5">
+                <Link href={p.href} className="flex min-h-11 items-center rounded-full border border-white/20 px-4 text-sm text-white transition duration-200 hover:border-accent-500 hover:text-accent-500">
                   {p.label}
                 </Link>
               </li>
@@ -69,7 +70,7 @@ function FooterGroup({ title, links, top = false }: { title: string; links: { hr
   const list = (cls: string) => (
     <ul className={cls}>
       {links.map((l) => (
-        <li key={l.href}><Link className="block py-1.5 transition-colors duration-150 hover:text-accent-500 md:py-0" href={l.href}>{l.label}</Link></li>
+        <li key={l.href}><Link className="block py-1.5 transition duration-200 hover:text-accent-500 md:py-0" href={l.href}>{l.label}</Link></li>
       ))}
     </ul>
   );
@@ -78,7 +79,7 @@ function FooterGroup({ title, links, top = false }: { title: string; links: { hr
       <details className={`group border-b border-white/10 md:hidden ${top ? "border-t" : ""}`}>
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold text-white [&::-webkit-details-marker]:hidden">
           {title}
-          <ChevronDown className="size-5 transition-colors duration-150 group-open:rotate-180" aria-hidden />
+          <ChevronDown className="size-5 transition duration-200 group-open:rotate-180" aria-hidden />
         </summary>
         {list("space-y-1 pb-4 text-sm")}
       </details>

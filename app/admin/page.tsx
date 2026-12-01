@@ -19,7 +19,7 @@ function LoginForm({ error }: { error?: string }) {
     <div className="grid min-h-screen place-items-center p-6">
       <form method="post" action="/api/admin/login" className="card w-full max-w-sm space-y-5 p-8">
         <Image src="/images/zde-logo.png" alt="ZDE" width={180} height={55} className="mx-auto" />
-        <h1 className="text-center text-xl font-semibold">Login Admin</h1>
+        <h1 className="text-center text-xl font-bold">Login Admin</h1>
         {!configured && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-700">Set ADMIN_PASSWORD (≥12 karakter) dan SESSION_SECRET di environment.</p>}
         {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error === "limit" ? "Terlalu banyak percobaan. Coba lagi 15 menit." : "Password salah."}</p>}
         <div><label htmlFor="pw" className="label">Password</label><input id="pw" name="password" type="password" required className="input" autoComplete="current-password" /></div>
@@ -64,7 +64,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
         <section className="card overflow-hidden">
           <div className="flex items-center justify-between border-b border-slate-100 p-5">
-            <h2 className="font-semibold">Pesanan terbaru</h2>
+            <h2 className="font-bold">Pesanan terbaru</h2>
             <Link href="/admin/pesanan" className="flex items-center gap-1 text-sm font-semibold text-brand-600">Semua <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
           <ul className="divide-y divide-slate-100">
@@ -86,7 +86,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
 
         <div className="space-y-6">
           <section className="card p-5">
-            <h2 className="mb-3 flex items-center gap-2 font-semibold"><Megaphone className="size-5 text-accent-500" aria-hidden /> Promo tayang</h2>
+            <h2 className="mb-3 flex items-center gap-2 font-bold"><Megaphone className="size-5 text-accent-500" aria-hidden /> Promo tayang</h2>
             {livePromos.length ? (
               <ul className="space-y-2 text-sm">
                 {livePromos.map((p) => (
@@ -100,7 +100,7 @@ export default async function AdminDashboard({ searchParams }: Props) {
             <Link href="/admin/promo/baru" className="btn-secondary mt-4 w-full py-2.5">Buat promo</Link>
           </section>
           <section className="card p-5">
-            <h2 className="mb-1 flex items-center gap-2 font-semibold"><Inbox className="size-5 text-brand-600" aria-hidden /> Pesan masuk</h2>
+            <h2 className="mb-1 flex items-center gap-2 font-bold"><Inbox className="size-5 text-brand-600" aria-hidden /> Pesan masuk</h2>
             <p className="text-sm text-slate-500">{unread ? `${unread} pesan belum dibaca` : "Semua pesan sudah dibaca"}</p>
             <Link href="/admin/pesan" className="btn-ghost mt-4 w-full py-2.5">Buka pesan</Link>
           </section>

@@ -20,7 +20,7 @@ interface Props {
 
 const VIEW: Record<Status, { title: string; desc: string; tone: "ok" | "wait" | "bad" }> = {
   PENDING: { title: "Menunggu pembayaran", desc: "Selesaikan pembayaran sebelum batas waktu. Halaman ini diperbarui otomatis.", tone: "wait" },
-  PAID: { title: "Pembayaran berhasil", desc: "Terima kasih. Pesanan Anda segera kami proses. Bukti bayar dikirim ke email Anda.", tone: "ok" },
+  PAID: { title: "Pembayaran berhasil", desc: "Terima kasih! Pesanan Anda segera kami proses. Bukti bayar dikirim ke email Anda.", tone: "ok" },
   PROCESSING: { title: "Pesanan sedang diproses", desc: "Tim kami sedang mengerjakan pesanan Anda.", tone: "ok" },
   DELIVERED: { title: "Pesanan selesai", desc: "Hasil layanan telah dikirim ke email/WhatsApp Anda.", tone: "ok" },
   FAILED: { title: "Pembayaran gagal", desc: "Pembayaran tidak berhasil. Anda dapat memesan ulang dan mencoba metode lain.", tone: "bad" },
@@ -61,25 +61,25 @@ export function PaymentStatus(p: Props) {
     <div className="card mx-auto max-w-xl overflow-hidden">
       <div className="p-8 text-center">
         <span className={`mx-auto grid size-20 place-items-center rounded-full ${color}`}>
-          <Icon className="size-10" aria-hidden />
+          <Icon className={`size-10 ${status === "PENDING" ? "animate-pulse" : ""}`} aria-hidden />
         </span>
-        <h1 className="mt-5 text-2xl font-semibold" aria-live="polite">{v.title}</h1>
-        <p className="mt-2 text-ink-600">{v.desc}</p>
+        <h1 className="mt-5 text-2xl font-bold" aria-live="polite">{v.title}</h1>
+        <p className="mt-2 text-slate-600">{v.desc}</p>
       </div>
-      <dl className="space-y-3 border-t border-ink-900/8 bg-brand-50/50 p-6 text-sm">
+      <dl className="space-y-3 border-t border-slate-100 bg-brand-50/50 p-6 text-sm">
         <div className="flex items-center justify-between gap-4">
-          <dt className="text-ink-500">Kode order</dt>
+          <dt className="text-slate-500">Kode order</dt>
           <dd className="flex items-center gap-2 font-mono font-semibold text-navy-900">
             {p.invoice}
-            <button type="button" aria-label="Salin kode order" onClick={() => { navigator.clipboard?.writeText(p.invoice); setCopied(true); setTimeout(() => setCopied(false), 1500); }} className="text-navy-900">
+            <button type="button" aria-label="Salin kode order" onClick={() => { navigator.clipboard?.writeText(p.invoice); setCopied(true); setTimeout(() => setCopied(false), 1500); }} className="text-brand-600">
               <Copy className="size-4" aria-hidden />
             </button>
             {copied && <span className="text-xs text-emerald-600">Tersalin</span>}
           </dd>
         </div>
-        <div className="flex justify-between gap-4"><dt className="text-ink-500">Layanan</dt><dd className="text-right">{p.item}</dd></div>
-        <div className="flex justify-between gap-4"><dt className="text-ink-500">Total</dt><dd className="font-semibold text-navy-900">{rupiah(p.amount)}</dd></div>
-        {status === "PENDING" && p.dueAt && <div className="flex justify-between gap-4"><dt className="text-ink-500">Bayar sebelum</dt><dd>{dateTime(p.dueAt)} WIB</dd></div>}
+        <div className="flex justify-between gap-4"><dt className="text-slate-500">Layanan</dt><dd className="text-right">{p.item}</dd></div>
+        <div className="flex justify-between gap-4"><dt className="text-slate-500">Total</dt><dd className="font-bold text-navy-900">{rupiah(p.amount)}</dd></div>
+        {status === "PENDING" && p.dueAt && <div className="flex justify-between gap-4"><dt className="text-slate-500">Bayar sebelum</dt><dd>{dateTime(p.dueAt)} WIB</dd></div>}
       </dl>
       <div className="space-y-3 p-6">
         {status === "PENDING" && p.paymentUrl && !p.simulation && (
@@ -95,12 +95,12 @@ export function PaymentStatus(p: Props) {
             </div>
           </div>
         )}
-        {status === "PENDING" && <p className="flex items-center justify-center gap-2 text-xs text-ink-500"><Loader2 className="size-3.5 animate-spin" aria-hidden /> Menunggu konfirmasi pembayaran…</p>}
+        {status === "PENDING" && <p className="flex items-center justify-center gap-2 text-xs text-slate-400"><Loader2 className="size-3.5 animate-spin" aria-hidden /> Menunggu konfirmasi pembayaran…</p>}
         {(status === "FAILED" || status === "EXPIRED") && (
           <Link href={`/pesan/${p.serviceSlug}`} className="btn-primary w-full"><RefreshCw className="size-4" aria-hidden /> Pesan Ulang</Link>
         )}
         <Link href="/cek-pesanan" className="btn-ghost w-full">Cek Pesanan</Link>
-        <p className="text-center text-xs text-ink-500">Simpan kode order Anda untuk cek status atau menghubungi CS.</p>
+        <p className="text-center text-xs text-slate-400">Simpan kode order Anda untuk cek status atau menghubungi CS.</p>
       </div>
     </div>
   );

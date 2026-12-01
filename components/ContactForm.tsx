@@ -21,8 +21,8 @@ export function ContactForm() {
     return (
       <div className="card grid place-items-center p-10 text-center">
         <CircleCheck className="size-14 text-emerald-500" aria-hidden />
-        <h2 className="mt-4 text-xl font-semibold">Pesan terkirim</h2>
-        <p className="mt-2 text-ink-600">Terima kasih. Tim kami akan membalas melalui email dalam 1×24 jam kerja.</p>
+        <h2 className="mt-4 text-xl font-bold">Pesan terkirim</h2>
+        <p className="mt-2 text-slate-600">Terima kasih! Tim kami akan membalas melalui email dalam 1×24 jam kerja.</p>
       </div>
     );
 
@@ -33,7 +33,7 @@ export function ContactForm() {
         <div><label htmlFor="c-email" className="label">Email</label><input id="c-email" name="email" type="email" required className="input" autoComplete="email" /></div>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <div><label htmlFor="c-phone" className="label">WhatsApp <span className="font-normal text-ink-500">(opsional)</span></label><input id="c-phone" name="phone" type="tel" className="input" autoComplete="tel" /></div>
+        <div><label htmlFor="c-phone" className="label">WhatsApp <span className="font-normal text-slate-400">(opsional)</span></label><input id="c-phone" name="phone" type="tel" className="input" autoComplete="tel" /></div>
         <div>
           <label htmlFor="c-subject" className="label">Topik</label>
           <select id="c-subject" name="subject" className="input" defaultValue="Pertanyaan layanan">
@@ -45,7 +45,7 @@ export function ContactForm() {
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       {error && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
       <button className="btn-primary" disabled={state === "loading"}>
-        {state === "loading" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4" aria-hidden />} Kirim pesan
+        {state === "loading" ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Send className="size-4" aria-hidden />} Kirim Pesan
       </button>
     </form>
   );

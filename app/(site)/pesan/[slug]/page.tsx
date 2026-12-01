@@ -24,7 +24,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
           <OrderForm service={s} initialPackage={paket} user={{ name: user.name, email: user.email, phone: user.phone }} />
           <div className="card mt-5 p-4 sm:mt-8 sm:p-6 lg:mr-[412px]">
             <h2 className="mb-1 text-sm font-semibold">Metode pembayaran yang tersedia</h2>
-            <p className="mb-4 text-xs text-ink-500">Pilih metode di halaman pembayaran DOKU setelah menekan Bayar.</p>
+            <p className="mb-4 text-xs text-slate-500">Pilih metode di halaman pembayaran DOKU setelah menekan Bayar.</p>
             <PaymentStrip />
             <div className="mt-4"><DokuBadge /></div>
           </div>
