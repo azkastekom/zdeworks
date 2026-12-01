@@ -5,6 +5,7 @@ import { createOrder, logPayment, setPaymentUrl } from "@/lib/orders";
 import { createPayment, buildPaymentBody, dokuConfigured, simulationEnabled, DokuError } from "@/lib/doku";
 import { clientIp, rateLimit } from "@/lib/security";
 import { site } from "@/lib/site";
+import { currentUser } from "@/lib/auth";
 
 export const runtime = "nodejs";
 
@@ -12,7 +13,6 @@ const schema = z.object({
   service: z.string().min(1).max(64),
   package: z.string().min(1).max(32),
   name: z.string().trim().min(2).max(100),
-  email: z.string().trim().email().max(150),
   phone: z.string().trim().regex(/^(\+?62|0)8\d{7,12}$/, "Nomor WhatsApp tidak valid"),
   notes: z.string().trim().max(2000).optional().default(""),
   agree: z.literal(true),
@@ -23,6 +23,8 @@ const err = (status: number, code: string, message: string) =>
   NextResponse.json({ error: { code, message } }, { status });
 
 export async function POST(req: Request) {
+  const user = await currentUser();
+  if (!user) return err(401, "login_required", "Silakan masuk atau daftar akun terlebih dahulu untuk memesan.");
   if (!rateLimit(`order:${clientIp(req)}`, 10, 10 * 60_000))
     return err(429, "rate_limited", "Terlalu banyak permintaan. Coba lagi beberapa menit lagi.");
 
@@ -37,8 +39,11 @@ export async function POST(req: Request) {
   const dueMinutes = Number(process.env.DOKU_PAYMENT_DUE_MINUTES || 60);
   const order = createOrder({
     name: input.name,
-    email: input.email,
+    email: user.email,
     phone: input.phone,
+    userId: user.id,
+    tool: service.tool ?? null,
+    quota: service.tool ? pkg.quota ?? null : null,
     serviceSlug: service.slug,
     packageId: pkg.id,
     itemName: `${service.name} — ${pkg.name}`,

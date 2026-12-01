@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, ArrowRight, ChevronRight, LayoutGrid, Info, ListChecks, CreditCard, PackageSearch, HelpCircle } from "lucide-react";
+import { Menu, X, ArrowRight, ChevronRight, LayoutGrid, Info, ListChecks, CreditCard, PackageSearch, HelpCircle, UserRound, LogIn } from "lucide-react";
 import { Logo } from "./Logo";
 import { navLinks, legalLinks } from "@/lib/nav";
 
 const NAV_ICONS: Record<string, typeof LayoutGrid> = { "/#layanan": LayoutGrid, "/#tentang": Info, "/#cara-pesan": ListChecks, "/#pembayaran": CreditCard, "/#faq": HelpCircle, "/cek-pesanan": PackageSearch };
 
-export function Header() {
+export function Header({ account }: { account: { name: string } | null }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -59,8 +59,15 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-3">
-          <Link href="/layanan" className="btn-primary hidden whitespace-nowrap sm:inline-flex lg:px-5 xl:px-6">
-            Pesan Sekarang <ArrowRight className="size-4" aria-hidden />
+          <Link
+            href={account ? "/akun" : "/masuk"}
+            aria-label={account ? "Akun saya" : "Masuk"}
+            className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-200 px-4 text-sm font-semibold whitespace-nowrap text-navy-900 transition hover:border-brand-600 hover:text-brand-600 sm:inline-flex"
+          >
+            {account ? <><UserRound className="size-4" aria-hidden /> <span className="lg:hidden xl:inline">{account.name}</span></> : <><LogIn className="size-4" aria-hidden /> <span className="lg:hidden xl:inline">Masuk</span></>}
+          </Link>
+          <Link href="/layanan" className="btn-primary hidden whitespace-nowrap sm:inline-flex lg:px-4 xl:px-6">
+            Pesan Sekarang <ArrowRight className="size-4 lg:hidden xl:block" aria-hidden />
           </Link>
           <button
             type="button"
@@ -94,7 +101,12 @@ export function Header() {
               );
             })}
           </ul>
-          <Link href="/layanan" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base">Pesan Sekarang <ArrowRight className="size-5" aria-hidden /></Link>
+          <div className="grid gap-2">
+            <Link href="/layanan" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base">Pesan Sekarang <ArrowRight className="size-5" aria-hidden /></Link>
+            <Link href={account ? "/akun" : "/masuk"} onClick={() => setOpen(false)} className="btn-ghost w-full py-4 text-base">
+              {account ? <><UserRound className="size-5" aria-hidden /> Akun Saya</> : <><LogIn className="size-5" aria-hidden /> Masuk / Daftar</>}
+            </Link>
+          </div>
           <div>
             <p className="mb-2 px-1 text-xs font-semibold tracking-wide text-slate-400 uppercase">Informasi</p>
             <ul className="grid grid-cols-2 gap-2">

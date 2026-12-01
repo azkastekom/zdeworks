@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { PackageEditor } from "./PackageEditor";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ServiceIcon } from "@/components/ServiceIcon";
-import { SERVICE_CATEGORIES, SERVICE_ICONS, SERVICE_TYPES, type Service, type ServicePackage } from "@/lib/services";
+import { SERVICE_CATEGORIES, SERVICE_ICONS, SERVICE_TOOLS, SERVICE_TYPES, TOOL_INFO, type Service, type ServicePackage } from "@/lib/services";
 
 export interface ServiceFormValue extends Service {
   isActive: boolean;
@@ -139,9 +139,19 @@ export function ServiceForm({ initial, isEdit }: { initial: ServiceFormValue; is
             Tanpa pembayaran online (harga &quot;Sesuai kebutuhan&quot;, tombol Konsultasi)
           </label>
           {!v.contactOnly && (
+            <div>
+              <label htmlFor="tool" className="label">Tool di dashboard pelanggan</label>
+              <select id="tool" value={v.tool ?? ""} onChange={(e) => set("tool", (e.target.value || undefined) as Service["tool"])} className="input">
+                <option value="">Tidak ada (layanan dikerjakan tim)</option>
+                {SERVICE_TOOLS.map((t) => <option key={t} value={t}>{TOOL_INFO[t].name} — kuota per {TOOL_INFO[t].unit}</option>)}
+              </select>
+              <p className="mt-1 text-xs text-slate-500">Bila dipilih, kuota paket masuk ke akun pelanggan setelah lunas dan tool bisa dipakai sendiri dari menu Akun.</p>
+            </div>
+          )}
+          {!v.contactOnly && (
             <>
               <p className="text-xs text-slate-500">Harga di sini = harga yang ditagihkan lewat DOKU. Harga terendah tampil sebagai &quot;Mulai Rp …&quot; di kartu.</p>
-              <PackageEditor initial={initial.packages} onChange={setPackages} />
+              <PackageEditor initial={initial.packages} onChange={setPackages} quotaUnit={v.tool ? TOOL_INFO[v.tool].unit : undefined} />
             </>
           )}
         </section>

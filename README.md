@@ -73,6 +73,15 @@ Tanpa Docker: `npm ci && npm run build`, lalu jalankan `node .next/standalone/se
 
 Logo di `public/payments/*.svg` diambil dari Wikimedia Commons (berkas logo resmi masing-masing penyedia), kecuali **ShopeePay** yang belum tersedia di sumber bebas sehingga sementara disusun dari ikon Shopee (simple-icons, CC0) + teks. Sebelum produksi, sebaiknya semua logo diganti dengan aset resmi dari brand kit DOKU / masing-masing penyedia. Logo hanya ditampilkan untuk channel yang aktif di `PAYMENT_CHANNELS`.
 
+## Akun pelanggan (`/masuk`, `/daftar`, `/akun`)
+
+- **Wajib login untuk memesan.** Tombol Pesan mengarahkan ke `/masuk` lalu kembali ke form pesan. Nama/email/WhatsApp terisi dari akun dan setiap pesanan terhubung ke akun.
+- **Dashboard `/akun`:** ringkasan (total transaksi, belanja lunas, menunggu bayar, diproses), daftar transaksi + tombol bayar/detail, **Tools** (sisa kuota, pemakaian, riwayat), dan **Profil** (ubah data, ganti/buat password, keluar).
+- **Tools berkuota:** layanan dengan pilihan *Tool di dashboard pelanggan* (Admin → Layanan & Harga) memberi kuota per paket setelah pesanan **lunas**. Saat ini: Konverter TXT → VCF (kuota = jumlah kontak; 500/2.000/10.000 sesuai paket). Konversi diproses di server dan memotong kuota secara atomik.
+- **Masuk dengan Google**, **Cloudflare Turnstile**, dan **email lupa password (SMTP)** bersifat opsional — aktif otomatis bila env `GOOGLE_*`, `TURNSTILE_*`, `SMTP_*` diisi (lihat `.env.example`). Tanpa SMTP, admin bisa membuat tautan reset di **Admin → Pelanggan**.
+- Keamanan: password di-hash scrypt; sesi = token acak di cookie httpOnly (30 hari) yang disimpan sebagai hash di DB dan bisa dicabut; rate limit login/daftar/reset; redirect `next` hanya ke path internal; OAuth Google memakai `state` anti-CSRF.
+- Pesanan lama (sebelum fitur akun) tidak otomatis masuk ke akun mana pun, karena email pendaftaran belum diverifikasi.
+
 ## Panel admin (`/admin`)
 
 Login pertama dengan `ADMIN_PASSWORD` (≥12 karakter, wajib bersama `SESSION_SECRET`). Setelah masuk, password bisa diganti di **Pengaturan → Ganti password admin** (disimpan sebagai hash scrypt di database dan menggantikan `ADMIN_PASSWORD`). Menu:
@@ -83,6 +92,7 @@ Login pertama dengan `ADMIN_PASSWORD` (≥12 karakter, wajib bersama `SESSION_SE
 | Pesanan | Cari/filter, detail + log pembayaran, ubah status, **ekspor CSV** |
 | Promo & Event | **Panel event kanan bawah** (gaya Shopee) & **popup promo**: gambar, tautan, teks tombol, jadwal tayang (WIB), frekuensi (per sesi/hari/sekali/selalu), halaman (semua/beranda), prioritas, statistik dilihat/klik/CTR |
 | Layanan & Harga | **Kelola semua layanan dari database**: tambah layanan baru, ubah nama/deskripsi/kategori/label/ikon/estimasi/pita sorotan/detail, atur paket & harga, urutkan (naik/turun), sembunyikan/tampilkan, hapus, kembalikan layanan bawaan ke isi aslinya. Pratinjau kartu langsung. Harga = yang ditagihkan lewat DOKU. Jumlah layanan di beranda ikut otomatis |
+| Pelanggan | Daftar akun pelanggan, jumlah pesanan, total lunas, sisa kuota tool, buat **tautan reset password**, nonaktifkan/aktifkan akun |
 | Pesan Masuk | Pesan form Hubungi Kami, tandai dibaca, balas email/WhatsApp, hapus |
 | Pengaturan | Nama usaha, NIB, alamat, email, **WhatsApp CS**, jam operasional (menimpa env `COMPANY_*`) |
 

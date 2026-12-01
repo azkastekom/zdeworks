@@ -9,7 +9,7 @@ export function Logo({ variant = "header" }: { variant?: "header" | "footer" }) 
       </Link>
     );
   return (
-    <Link href="/" aria-label="ZDE — Beranda" className="flex items-center">
+    <Link href="/" aria-label="ZDE — Beranda" className="flex shrink-0 items-center">
       <Image src="/images/zde-logo.png" alt="ZDE Zan Digital Ekonomi" width={168} height={51} priority className="h-10 w-auto lg:h-12" />
     </Link>
   );
