@@ -13,13 +13,10 @@ export function Header({ account }: { account: { name: string } | null }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(h > 0 ? (window.scrollY / h) * 100 : 0);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -39,7 +36,7 @@ export function Header({ account }: { account: { name: string } | null }) {
   const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled && !open ? "bg-white/85 shadow-[0_6px_30px_-15px_rgb(11_46_107/0.35)] backdrop-blur-xl" : "bg-white"}`}>
+    <header className={`sticky top-0 z-50 transition-colors duration-150 ${scrolled && !open ? "border-b border-ink-900/8 bg-white" : "border-b border-transparent bg-white"}`}>
       <div className="container-x flex h-[60px] items-center justify-between gap-6 lg:h-[72px]">
         <Logo />
         <nav aria-label="Menu utama" className="hidden lg:block">
@@ -49,7 +46,7 @@ export function Header({ account }: { account: { name: string } | null }) {
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`relative rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap xl:px-4 transition-colors hover:text-brand-600 ${isActive(l.href) ? "text-brand-600" : "text-navy-900"}`}
+                  className={`relative rounded-full px-2.5 py-2 text-sm font-medium whitespace-nowrap xl:px-4 transition-colors hover:text-navy-900 ${isActive(l.href) ? "text-navy-900" : "text-navy-900"}`}
                 >
                   {l.label}
                   <span className={`absolute inset-x-2.5 -bottom-0.5 xl:inset-x-4 h-0.5 origin-left rounded-full bg-accent-500 transition-transform ${isActive(l.href) ? "scale-x-100" : "scale-x-0"}`} />
@@ -62,16 +59,16 @@ export function Header({ account }: { account: { name: string } | null }) {
           <Link
             href={account ? "/akun" : "/masuk"}
             aria-label={account ? "Akun saya" : "Masuk"}
-            className="hidden min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-200 px-4 text-sm font-semibold whitespace-nowrap text-navy-900 transition hover:border-brand-600 hover:text-brand-600 sm:inline-flex"
+            className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-sm font-medium whitespace-nowrap text-ink-900 transition-colors duration-150 hover:text-navy-800 sm:inline-flex"
           >
             {account ? <><UserRound className="size-4" aria-hidden /> <span className="lg:hidden xl:inline">{account.name}</span></> : <><LogIn className="size-4" aria-hidden /> <span className="lg:hidden xl:inline">Masuk</span></>}
           </Link>
           <Link href="/layanan" className="btn-primary hidden whitespace-nowrap sm:inline-flex lg:px-4 xl:px-6">
-            Pesan Sekarang <ArrowRight className="size-4 lg:hidden xl:block" aria-hidden />
+            Pesan sekarang <ArrowRight className="size-4 lg:hidden xl:block" aria-hidden />
           </Link>
           <button
             type="button"
-            className="grid size-11 place-items-center rounded-full border border-slate-200 text-navy-900 lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-ink-900/10 text-navy-900 lg:hidden"
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -92,8 +89,8 @@ export function Header({ account }: { account: { name: string } | null }) {
               const Icon = NAV_ICONS[l.href] ?? HelpCircle;
               return (
                 <li key={l.href}>
-                  <Link href={l.href} onClick={() => setOpen(false)} className={`flex min-h-14 items-center gap-4 rounded-2xl px-4 font-semibold transition active:scale-[0.98] ${isActive(l.href) ? "bg-brand-50 text-brand-600" : "text-navy-900 active:bg-slate-50"}`}>
-                    <span className={`grid size-10 place-items-center rounded-xl ${isActive(l.href) ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-600"}`}><Icon className="size-5" aria-hidden /></span>
+                  <Link href={l.href} onClick={() => setOpen(false)} className={`flex min-h-14 items-center gap-4 rounded-2xl px-4 font-semibold transition active:scale-[0.98] ${isActive(l.href) ? "bg-brand-50 text-navy-900" : "text-navy-900 active:bg-slate-50"}`}>
+                    <span className={`grid size-10 place-items-center rounded-xl ${isActive(l.href) ? "bg-brand-600 text-white" : "bg-brand-50 text-navy-900"}`}><Icon className="size-5" aria-hidden /></span>
                     <span className="flex-1">{l.label}</span>
                     <ChevronRight className="size-5 text-slate-300" aria-hidden />
                   </Link>
@@ -102,22 +99,21 @@ export function Header({ account }: { account: { name: string } | null }) {
             })}
           </ul>
           <div className="grid gap-2">
-            <Link href="/layanan" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base">Pesan Sekarang <ArrowRight className="size-5" aria-hidden /></Link>
+            <Link href="/layanan" onClick={() => setOpen(false)} className="btn-primary w-full py-4 text-base"> Pesan sekarang <ArrowRight className="size-5" aria-hidden /></Link>
             <Link href={account ? "/akun" : "/masuk"} onClick={() => setOpen(false)} className="btn-ghost w-full py-4 text-base">
-              {account ? <><UserRound className="size-5" aria-hidden /> Akun Saya</> : <><LogIn className="size-5" aria-hidden /> Masuk / Daftar</>}
+              {account ? <><UserRound className="size-5" aria-hidden /> Akun saya</> : <><LogIn className="size-5" aria-hidden /> Masuk atau daftar</>}
             </Link>
           </div>
           <div>
-            <p className="mb-2 px-1 text-xs font-semibold tracking-wide text-slate-400 uppercase">Informasi</p>
+            <p className="mb-2 px-1 text-sm font-medium text-ink-500">Informasi</p>
             <ul className="grid grid-cols-2 gap-2">
               {legalLinks.filter((l) => !navLinks.some((n) => n.href === l.href)).map((l) => (
-                <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-xl bg-slate-50 px-3 text-sm text-slate-600">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center rounded-xl bg-slate-50 px-3 text-sm text-ink-600">{l.label}</Link></li>
               ))}
             </ul>
           </div>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-brand-600 to-accent-500 transition-[width] duration-150" style={{ width: `${progress}%` }} aria-hidden />
     </header>
   );
 }

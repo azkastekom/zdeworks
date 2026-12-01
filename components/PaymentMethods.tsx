@@ -5,9 +5,9 @@ import { PaymentLogo } from "./PaymentLogo";
 
 export function DokuBadge() {
   return (
-    <p className="mx-auto flex w-fit items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">
-      <ShieldCheck className="size-4 shrink-0" aria-hidden />
-      <span><strong>Diproses oleh DOKU</strong>, payment gateway berizin Bank Indonesia.</span>
+    <p className="mx-auto flex w-fit items-center gap-2 text-sm text-ink-600">
+      <ShieldCheck className="size-4 shrink-0 text-ink-500" strokeWidth={1.5} aria-hidden />
+      <span>Diproses oleh DOKU, payment gateway berizin Bank Indonesia</span>
     </p>
   );
 }

@@ -29,7 +29,7 @@ export default async function AdminOrderPage({ params }: Props) {
   return (
     <div className="mx-auto max-w-5xl p-6">
       <Link href="/admin/pesanan" className="text-sm text-brand-600">← Kembali ke Pesanan</Link>
-      <h1 className="mt-3 mb-6 text-2xl font-bold">Detail Pesanan</h1>
+      <h1 className="mt-3 mb-6 text-2xl font-semibold">Detail Pesanan</h1>
       {o.needs_review ? <p className="mb-4 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">⚠ Notifikasi dengan nominal berbeda pernah diterima untuk order ini. Periksa log pembayaran.</p> : null}
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <dl className="card grid gap-3 p-6 text-sm sm:grid-cols-[140px_1fr]">
@@ -42,7 +42,7 @@ export default async function AdminOrderPage({ params }: Props) {
           <p className="text-xs text-slate-400">Refund dilakukan di dashboard DOKU, lalu tandai REFUNDED di sini.</p>
         </form>
       </div>
-      <h2 className="mt-10 mb-4 text-lg font-bold">Log pembayaran</h2>
+      <h2 className="mt-10 mb-4 text-lg font-semibold">Log pembayaran</h2>
       <ul className="space-y-3">
         {logs.map((l) => (
           <li key={l.id} className="card p-4 text-xs">
